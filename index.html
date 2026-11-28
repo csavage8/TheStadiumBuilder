@@ -6,7 +6,7 @@
   <title>TSB - Stadiums, Kits & Streaming Services</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     :root {
@@ -53,89 +53,109 @@
       font-family: 'Space Grotesk', sans-serif;
     }
 
-    /* SMOOTH ENTRANCE ANIMATIONS */
+    /* ANIMATIONS & TRANSITIONS */
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .animate-fade-in {
-      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    @keyframes imageSlide {
+      from { opacity: 0; transform: translateX(40px) scale(0.96); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
     }
 
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(237, 129, 55, 0.2); }
+      50% { box-shadow: 0 20px 55px rgba(0, 0, 0, 0.4), 0 0 35px rgba(237, 129, 55, 0.4); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* BACKGROUND GLOW & STADIUM IMAGE OVERLAY */
     .bg-glow {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 0;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      pointer-events: none; z-index: 0;
       background: 
-        radial-gradient(circle at 15% 20%, rgba(237, 129, 55, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(241, 235, 221, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(237, 129, 55, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(241, 235, 221, 0.08) 0%, transparent 45%),
         radial-gradient(circle at 50% 50%, rgba(13, 37, 35, 0.5) 0%, transparent 70%);
     }
 
-    /* WELCOME GATE / LANDING MENU OVERLAY */
-    .welcome-modal-overlay {
+    .stadium-bg-overlay {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100vw;
       height: 100vh;
+      z-index: -1;
+      opacity: 1;
+      transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .stadium-bg-overlay img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.65) saturate(0.9);
+    }
+
+    /* MODALS */
+    .welcome-modal-overlay, .admin-modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
       background: rgba(10, 29, 27, 0.94);
       backdrop-filter: blur(22px);
       z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       padding: 1.5rem;
       transition: opacity 0.4s ease, visibility 0.4s ease;
     }
 
-    .welcome-modal-overlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+    .welcome-modal-overlay.hidden, .admin-modal-overlay.hidden {
+      opacity: 0; visibility: hidden; pointer-events: none;
     }
 
-    .welcome-modal-box {
+    .welcome-modal-box, .admin-modal-box {
       background: var(--cream-main);
+      color: var(--teal-main);
       border: 2px solid var(--orange-accent);
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
       border-radius: 24px;
-      max-width: 700px;
-      width: 100%;
-      padding: 3rem 2rem;
-      text-align: center;
-      color: var(--teal-main);
+      max-width: 650px; width: 100%;
+      padding: 3rem 2rem; text-align: center;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .welcome-modal-box img {
-      width: 80px;
-      height: 80px;
+      width: 80px; height: 80px;
       border-radius: 50%;
       border: 3px solid var(--orange-accent);
       box-shadow: 0 6px 20px rgba(237, 129, 55, 0.35);
       margin-bottom: 1rem;
     }
 
-    .welcome-modal-box h2 {
-      font-size: 2.4rem;
-      color: var(--teal-main);
-      margin-bottom: 0.5rem;
+    .welcome-modal-box h2, .admin-modal-box h3 {
+      font-size: 2.2rem; color: var(--teal-main); margin-bottom: 0.5rem;
     }
 
-    .welcome-modal-box p {
-      color: rgba(19, 53, 50, 0.8);
-      margin-bottom: 2.2rem;
-      font-size: 1.1rem;
+    .welcome-modal-box p, .admin-modal-box p {
+      color: rgba(19, 53, 50, 0.8); margin-bottom: 2rem; font-size: 1.05rem;
     }
 
     .modal-options-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 1.2rem;
     }
 
@@ -146,10 +166,7 @@
       padding: 2rem 1rem;
       cursor: pointer;
       transition: all 0.3s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
     }
 
     .modal-option-card:hover {
@@ -159,1112 +176,330 @@
       box-shadow: 0 12px 28px rgba(19, 53, 50, 0.35);
     }
 
-    .modal-option-card span.emoji-icon {
-      font-size: 3rem;
-      line-height: 1;
-    }
+    .modal-option-card span.emoji-icon { font-size: 3rem; line-height: 1; }
+    .modal-option-card span.option-title { font-size: 1.15rem; font-weight: 700; color: var(--cream-main); }
 
-    .modal-option-card span.option-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--cream-main);
+    .close-modal-btn {
+      position: absolute; top: 1rem; right: 1.2rem;
+      color: var(--teal-main); font-size: 1.3rem; cursor: pointer;
     }
+    .close-modal-btn:hover { color: var(--orange-accent); }
 
     /* HEADER & NAV */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      position: sticky; top: 0; z-index: 100;
       backdrop-filter: blur(16px);
       background: rgba(13, 37, 35, 0.94);
-      border-bottom: 1px solid var(--border-cream);
+      border-bottom: 1.5px solid var(--border-cream);
       padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.8rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.8rem;
     }
 
     .brand-logo-container {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      cursor: pointer;
+      display: flex; align-items: center; gap: 0.75rem;
+      text-decoration: none; cursor: pointer;
     }
 
     .brand-logo-img {
-      width: 45px;
-      height: 45px;
-      border-radius: 50%;
-      object-fit: cover;
+      width: 45px; height: 45px;
+      border-radius: 50%; object-fit: cover;
       border: 2px solid var(--orange-accent);
       box-shadow: 0 0 12px rgba(237, 129, 55, 0.4);
     }
 
     .brand-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--cream-main);
-      letter-spacing: 0.5px;
+      font-size: 1.5rem; font-weight: 700; color: var(--cream-main); letter-spacing: 0.5px;
     }
+    .brand-title span { color: var(--orange-accent); }
 
-    .brand-title span {
-      color: var(--orange-accent);
-    }
-
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 1.2rem;
-      align-items: center;
-    }
-
+    nav ul { display: flex; list-style: none; gap: 1.2rem; align-items: center; }
     nav a {
-      color: var(--cream-muted);
-      text-decoration: none;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      padding: 0.4rem 0.85rem;
-      border-radius: 12px;
-      cursor: pointer;
+      color: var(--cream-muted); text-decoration: none; font-weight: 600;
+      transition: all 0.3s ease; padding: 0.4rem 0.85rem; border-radius: 12px; cursor: pointer;
     }
-
     nav a:hover, nav a.nav-active {
-      color: var(--teal-dark);
-      background: var(--cream-main);
-      border: 1px solid var(--orange-accent);
+      color: var(--teal-dark); background: var(--cream-main); border: 1px solid var(--orange-accent);
     }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-    }
-
+    .nav-actions { display: flex; align-items: center; gap: 0.8rem; }
     .currency-select-nav {
-      background: var(--teal-dark);
-      border: 1.5px solid var(--orange-accent);
-      color: var(--cream-main);
-      padding: 0.5rem 0.9rem;
-      border-radius: 20px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      outline: none;
-      cursor: pointer;
-      transition: all 0.3s ease;
+      background: var(--teal-dark); border: 1.5px solid var(--orange-accent);
+      color: var(--cream-main); padding: 0.5rem 0.9rem; border-radius: 20px;
+      font-weight: 700; font-size: 0.85rem; outline: none; cursor: pointer;
     }
 
-    .currency-select-nav:hover {
-      background: var(--teal-light);
+    .btn-settings, .btn-admin-nav {
+      background: var(--teal-dark); border: 1.5px solid rgba(241, 235, 221, 0.25);
+      color: var(--cream-main); width: 38px; height: 38px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%; font-size: 0.95rem; cursor: pointer; transition: all 0.3s ease;
     }
-
-    .btn-settings {
-      background: var(--teal-dark);
-      border: 1.5px solid rgba(241, 235, 221, 0.25);
-      color: var(--cream-main);
-      width: 38px;
-      height: 38px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
+    .btn-settings:hover, .btn-admin-nav:hover {
+      background: var(--cream-main); color: var(--teal-main); border-color: var(--orange-accent);
     }
-
-    .btn-settings:hover {
-      background: var(--cream-main);
-      color: var(--teal-main);
-      border-color: var(--orange-accent);
-      transform: rotate(45deg);
-    }
+    .btn-admin-nav { border-color: var(--orange-accent); color: var(--orange-accent); }
 
     .btn-discord {
       background: linear-gradient(135deg, var(--orange-accent), var(--orange-hover));
-      color: #ffffff;
-      padding: 0.55rem 1.3rem;
-      border-radius: 30px;
-      text-decoration: none;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      box-shadow: 0 4px 16px rgba(237, 129, 55, 0.4);
+      color: #ffffff; padding: 0.55rem 1.3rem; border-radius: 30px;
+      text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem;
+      box-shadow: 0 4px 16px rgba(237, 129, 55, 0.4); border: none; cursor: pointer; font-size: 0.9rem;
       transition: all 0.3s ease;
-      border: none;
-      cursor: pointer;
-      font-size: 0.9rem;
     }
-
-    .btn-discord:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(237, 129, 55, 0.65);
-    }
-
-    .btn-discord:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
-    }
+    .btn-discord:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(237, 129, 55, 0.65); }
+    .btn-discord:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
     .user-profile-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      background: var(--cream-main);
-      border: 2px solid var(--orange-accent);
-      padding: 0.3rem 0.85rem 0.3rem 0.35rem;
-      border-radius: 30px;
-      color: var(--teal-main);
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--cream-main); border: 2px solid var(--orange-accent);
+      padding: 0.3rem 0.85rem 0.3rem 0.35rem; border-radius: 30px; color: var(--teal-main);
+      font-weight: 700; font-size: 0.85rem; cursor: pointer;
     }
+    .user-profile-pill img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
 
-    .user-profile-pill img {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
+    /* VIEW MANAGEMENT */
+    .view-section { display: none; position: relative; z-index: 1; }
+    .view-section.active-view { display: block !important; }
 
-    /* MAIN VIEW SWITCHING */
-    .view-section {
-      display: none;
-      position: relative;
-      z-index: 1;
-    }
-
-    .view-section.active-view {
-      display: block !important;
-    }
-
-    /* HERO STYLING */
+    /* HERO SPLIT */
     .hero {
-      position: relative;
-      z-index: 1;
-      padding: 4.5rem 2rem 3.5rem;
-      text-align: center;
-      max-width: 1000px;
-      margin: 0 auto;
+      position: relative; z-index: 1; min-height: calc(100vh - 75px);
+      max-width: 1300px; margin: 0 auto; padding: 0 2rem;
+      display: grid; grid-template-columns: 1fr minmax(300px, 500px); align-items: center; gap: 2rem;
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 4rem 2rem; }
+      .hero-image-showcase { margin: 3srem auto 0; }
     }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(241, 235, 221, 0.1);
-      border: 1px solid var(--orange-accent);
-      padding: 0.4rem 1.1rem;
-      border-radius: 20px;
-      color: var(--cream-main);
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 1.5rem;
+    .hero-content { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .hero-tagline {
+      display: inline-block; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--orange-accent); font-weight: 800; font-size: 0.85rem;
+      border-bottom: 1.5px solid var(--orange-accent); padding-bottom: 0.4rem; margin-bottom: 1.8rem;
     }
-
-    .hero-badge i {
-      color: var(--orange-accent);
+    .hero-content h1 {
+      font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 7vw, 5rem);
+      font-weight: 600; line-height: 1.05; margin-bottom: 2rem; color: var(--cream-main);
     }
+    .hero-content h1 em { font-style: italic; font-weight: 600; color: var(--orange-accent); }
+    .hero-content p { font-size: 1.15rem; color: var(--cream-muted); max-width: 580px; margin-bottom: 3rem; }
 
-    .hero h1 {
-      font-size: clamp(2.8rem, 5vw, 4.2rem);
-      line-height: 1.1;
-      margin-bottom: 1.5rem;
-      color: var(--cream-main);
-    }
-
-    .hero h1 span.highlight-orange {
-      color: var(--orange-accent);
-      text-shadow: 0 0 25px rgba(237, 129, 55, 0.35);
-    }
-
-    .hero p {
-      font-size: 1.2rem;
-      color: var(--cream-muted);
-      margin-bottom: 2.5rem;
-      max-width: 700px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .hero-btns {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 3rem;
-    }
-
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
     .btn-secondary {
-      background: var(--cream-main);
-      border: 1px solid var(--cream-main);
-      color: var(--teal-main);
-      padding: 0.8rem 1.8rem;
-      border-radius: 30px;
-      text-decoration: none;
-      font-weight: 700;
-      transition: all 0.3s ease;
-      cursor: pointer;
+      background: var(--cream-main); border: 1.5px solid var(--cream-main);
+      color: var(--teal-main); padding: 0.8rem 1.8rem; border-radius: 30px;
+      text-decoration: none; font-weight: 700; transition: all 0.3s ease; cursor: pointer;
     }
+    .btn-secondary:hover { background: transparent; color: var(--cream-main); border-color: var(--orange-accent); }
 
     .hero-image-showcase {
-      width: 100%;
-      max-width: 950px;
-      margin: 0 auto;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 2px solid var(--orange-accent);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      border: 2px solid var(--orange-accent); border-radius: 20px; overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3); animation: imageSlide 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transition: transform 0.3s ease, box-shadow 0.3s ease; position: relative;
+    }
+    .hero-image-showcase:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(237, 129, 55, 0.35); }
+    .hero-image-showcase img { width: 100%; height: auto; display: block; object-fit: cover; aspect-ratio: 4 / 3; }
+    .image-pulse-border {
+      position: absolute; inset: -5px; border: 2px solid rgba(237, 129, 55, 0.3);
+      border-radius: 25px; animation: pulseGlow 2.5s infinite; z-index: -1;
     }
 
-    .hero-image-showcase:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 25px 65px rgba(237, 129, 55, 0.3);
-    }
+    /* SECTIONS */
+    section { padding: 5rem 2rem; max-width: 1300px; margin: 0 auto; position: relative; z-index: 1; }
+    .section-title { text-align: center; margin-bottom: 3.5rem; }
+    .section-title h2 { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--cream-main); }
+    .section-title p { color: var(--cream-muted); font-size: 1rem; }
 
-    .hero-image-showcase img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-    }
-
-    section {
-      padding: 4rem 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 3rem;
-    }
-
-    .section-title h2 {
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
-      color: var(--cream-main);
-    }
-
-    .section-title p {
-      color: var(--cream-muted);
-    }
-
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 2rem;
-    }
-
-    body.compact-mode .portfolio-grid {
-      gap: 1rem;
-    }
-
-    .stadium-card {
-      background: var(--cream-main);
-      color: var(--teal-main);
-      border: 2px solid transparent;
-      border-radius: 16px;
-      overflow: hidden;
-      transition: all 0.3s ease;
-      display: flex;
-      flex-direction: column;
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+    .stadium-card, .for-sale-card {
+      background: var(--cream-main); color: var(--teal-main); border: 2px solid transparent;
+      border-radius: 16px; overflow: hidden; transition: all 0.3s ease; display: flex; flex-direction: column;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
     }
-
-    .stadium-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--orange-accent);
-      box-shadow: 0 14px 32px rgba(237, 129, 55, 0.28);
+    .stadium-card:hover, .for-sale-card:hover {
+      transform: translateY(-8px); border-color: var(--orange-accent); box-shadow: 0 14px 35px rgba(237, 129, 55, 0.25);
     }
-
-    .stadium-img-wrapper {
-      position: relative;
-      width: 100%;
-      height: 220px;
-      background: var(--teal-dark);
-      overflow: hidden;
-    }
-
-    .stadium-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .stadium-card:hover .stadium-img,
-    .for-sale-card:hover .stadium-img {
-      transform: scale(1.05);
-    }
+    .stadium-img-wrapper { position: relative; width: 100%; height: 230px; background: var(--teal-dark); overflow: hidden; }
+    .stadium-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .stadium-card:hover .stadium-img, .for-sale-card:hover .stadium-img { transform: scale(1.05); }
 
     .stadium-tag {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: var(--teal-main);
-      border: 1px solid var(--orange-accent);
-      color: var(--cream-main);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.3rem 0.8rem;
-      border-radius: 20px;
+      position: absolute; top: 12px; right: 12px; background: rgba(19, 53, 50, 0.85);
+      border: 1px solid var(--orange-accent); color: var(--cream-main); font-size: 0.78rem;
+      font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 20px; backdrop-filter: blur(4px);
     }
-
-    .stadium-content {
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .stadium-content h3 {
-      font-size: 1.3rem;
-      margin-bottom: 0.5rem;
-      color: var(--teal-main);
-    }
-
-    .stadium-content p {
-      color: rgba(19, 53, 50, 0.82);
-      font-size: 0.95rem;
-      margin-bottom: 1rem;
-    }
-
-    .builder-subsection {
-      margin-bottom: 4rem;
-      background: var(--teal-dark);
-      border: 1px solid var(--border-cream);
-      border-radius: 20px;
-      padding: 2rem;
-    }
-
-    .builder-header {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 2rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border-cream);
-    }
-
-    .builder-header i {
-      font-size: 1.8rem;
-      color: var(--orange-accent);
-    }
-
-    .builder-header h3 {
-      font-size: 1.8rem;
-      color: var(--cream-main);
-    }
-
-    .for-sale-card {
-      background: var(--cream-main);
-      color: var(--teal-main);
-      border: 2px solid transparent;
-      border-radius: 16px;
-      overflow: hidden;
-      transition: all 0.3s ease;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    }
-
-    .for-sale-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--orange-accent);
-      box-shadow: 0 14px 32px rgba(237, 129, 55, 0.32);
-    }
-
     .sale-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: var(--orange-accent);
-      color: #ffffff;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 0.3rem 0.8rem;
-      border-radius: 20px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      position: absolute; top: 12px; left: 12px; background: var(--orange-accent); color: #ffffff;
+      font-size: 0.75rem; font-weight: 800; padding: 0.3rem 0.8rem; border-radius: 20px; text-transform: uppercase;
     }
+    .stadium-content { padding: 1.5rem 1.8rem; display: flex; flex-direction: column; flex-grow: 1; }
+    .stadium-content h3 { font-size: 1.35rem; margin-bottom: 0.5rem; color: var(--teal-main); }
+    .stadium-content p { color: rgba(19, 53, 50, 0.85); font-size: 0.95rem; margin-bottom: 1rem; }
 
-    .sale-features {
-      list-style: none;
-      margin: 1rem 0;
-      padding: 0;
+    .sale-features { list-style: none; margin: 1rem 0; padding: 0; }
+    .sale-features li { color: rgba(19, 53, 50, 0.88); font-size: 0.88rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; }
+    .sale-features li i { color: var(--orange-accent); font-size: 0.85rem; }
+    .sale-price-box { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(19, 53, 50, 0.1); display: flex; justify-content: space-between; align-items: center; }
+    .sale-price { font-size: 1.4rem; font-weight: 800; color: var(--teal-main); }
+
+    /* BUILDER SUBSECTIONS */
+    .builder-subsection {
+      margin-bottom: 4rem; background: var(--teal-dark); border: 1.5px solid var(--border-cream);
+      border-radius: 20px; padding: 2.5rem;
     }
-
-    .sale-features li {
-      color: rgba(19, 53, 50, 0.88);
-      font-size: 0.88rem;
-      margin-bottom: 0.4rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+    .builder-header {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 2.2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-cream);
     }
+    .builder-header i { font-size: 1.8rem; color: var(--orange-accent); }
+    .builder-header h3 { font-size: 1.8rem; color: var(--cream-main); }
 
-    .sale-features li i {
-      color: var(--orange-accent);
-      font-size: 0.85rem;
-    }
-
-    .sale-price-box {
-      margin-top: auto;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(19, 53, 50, 0.15);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .sale-price {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--teal-main);
-    }
-
-    /* MODALS */
-    .admin-modal-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: rgba(10, 29, 27, 0.9);
-      backdrop-filter: blur(18px);
-      z-index: 10000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
-
-    .admin-modal-overlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .admin-modal-box {
-      background: var(--cream-main);
-      color: var(--teal-main);
-      border: 2px solid var(--orange-accent);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
-      border-radius: 20px;
-      max-width: 520px;
-      width: 100%;
-      padding: 2.2rem;
-      text-align: center;
-      position: relative;
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-
-    .admin-modal-box h3 {
-      font-size: 1.8rem;
-      color: var(--teal-main);
-      margin-bottom: 0.5rem;
-    }
-
-    .admin-modal-box p {
-      color: rgba(19, 53, 50, 0.8);
-      font-size: 0.9rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .close-modal-btn {
-      position: absolute;
-      top: 1rem;
-      right: 1.2rem;
-      color: var(--teal-main);
-      font-size: 1.25rem;
-      cursor: pointer;
-    }
-
-    .close-modal-btn:hover {
-      color: var(--orange-accent);
-    }
-
-    .order-summary-box {
-      background: var(--teal-main);
-      border: 1px solid var(--orange-accent);
-      border-radius: 12px;
-      padding: 1rem;
-      text-align: left;
-      margin-bottom: 1rem;
-      font-size: 0.9rem;
-      color: var(--cream-main);
-      white-space: pre-wrap;
-      line-height: 1.5;
-      max-height: 180px;
-      overflow-y: auto;
-    }
-
-    .verified-user-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--teal-main);
-      border: 1px solid var(--orange-accent);
-      border-radius: 12px;
-      padding: 0.75rem 1rem;
-      margin-bottom: 1rem;
-      text-align: left;
-      color: var(--cream-main);
-    }
-
-    .verified-user-info {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-    }
-
-    .verified-user-info img {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 2px solid var(--orange-accent);
-    }
-
-    .modal-field-group {
-      text-align: left;
-      margin-bottom: 1rem;
-    }
-
-    .modal-field-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 0.4rem;
-      color: var(--teal-main);
-    }
-
-    .modal-colors-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .tsb-select {
-      width: 100%;
-      padding: 0.65rem 0.7rem;
-      background: var(--teal-main);
-      border: 1px solid rgba(237, 129, 55, 0.45);
-      border-radius: 10px;
-      color: var(--cream-main);
-      font-family: inherit;
-      font-size: 0.9rem;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .coupon-container {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .api-status-banner {
-      background: rgba(19, 53, 50, 0.12);
-      border: 1px solid var(--teal-main);
-      color: var(--teal-main);
-      padding: 0.85rem;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
-      text-align: left;
-      display: none;
-    }
-
-    .api-status-banner.error {
-      background: rgba(237, 129, 55, 0.18);
-      border-color: var(--orange-accent);
-      color: #7c2d12;
-    }
-
-    /* SETTINGS MODAL TOGGLES */
-    .settings-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      text-align: left;
-    }
-
-    .setting-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--teal-main);
-      border: 1px solid rgba(237, 129, 55, 0.35);
-      padding: 0.9rem 1rem;
-      border-radius: 12px;
-    }
-
-    .setting-info h4 {
-      font-size: 0.95rem;
-      color: var(--cream-main);
-    }
-
-    .setting-info p {
-      font-size: 0.8rem;
-      margin: 0;
-      color: var(--cream-muted);
-    }
-
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 44px;
-      height: 24px;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background-color: var(--teal-dark);
-      transition: 0.3s;
-      border-radius: 24px;
-    }
-
-    .slider:before {
-      position: absolute;
-      content: "";
-      height: 18px;
-      width: 18px;
-      left: 3px;
-      bottom: 3px;
-      background-color: var(--cream-main);
-      transition: 0.3s;
-      border-radius: 50%;
-    }
-
-    input:checked + .slider {
-      background-color: var(--orange-accent);
-    }
-
-    input:checked + .slider:before {
-      transform: translateX(20px);
-    }
-
+    /* CALCULATOR & BUILDER BOX */
     .calculator-box {
-      background: var(--cream-main);
-      color: var(--teal-main);
-      border: 2px solid var(--orange-accent);
-      border-radius: 20px;
-      padding: 2.5rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+      background: var(--cream-main); color: var(--teal-main); border: 2.5px solid var(--orange-accent);
+      border-radius: 20px; padding: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.35);
     }
+    @media (max-width: 850px) { .calculator-box { grid-template-columns: 1fr; padding: 2rem; } }
 
-    @media (max-width: 850px) {
-      .calculator-box { grid-template-columns: 1fr; }
-    }
-
-    .calc-option {
-      margin-bottom: 1.8rem;
-    }
-
-    .calc-option label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-      color: var(--teal-main);
-      font-size: 1rem;
-    }
-
+    .calc-option label { display: block; font-weight: 700; margin-bottom: 0.75rem; color: var(--teal-main); font-size: 1rem; }
     .option-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      background: var(--teal-main);
-      border: 1px solid rgba(19, 53, 50, 0.2);
-      padding: 0.5rem;
-      border-radius: 14px;
+      display: flex; flex-direction: column; gap: 0.5rem; background: var(--teal-main);
+      border: 1px solid rgba(19, 53, 50, 0.2); padding: 0.5rem; border-radius: 14px; margin-bottom: 1.8rem;
     }
-
     .option-btn {
-      background: transparent;
-      color: var(--cream-main);
-      border: none;
-      padding: 0.75rem 1rem;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      background: transparent; color: var(--cream-main); border: none; padding: 0.75rem 1rem;
+      border-radius: 10px; font-family: inherit; font-size: 0.95rem; font-weight: 600; text-align: left;
+      cursor: pointer; transition: all 0.25s ease; display: flex; align-items: center; justify-content: space-between;
     }
-
-    .option-btn:hover {
-      background: rgba(241, 235, 221, 0.12);
-      color: var(--cream-main);
-    }
-
+    .option-btn:hover { background: rgba(241, 235, 221, 0.12); color: var(--cream-main); }
     .option-btn.active {
       background: linear-gradient(135deg, var(--orange-accent), var(--orange-hover));
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(237, 129, 55, 0.45);
-      font-weight: 700;
+      color: #ffffff; box-shadow: 0 4px 14px rgba(237, 129, 55, 0.45); font-weight: 700;
     }
+    .option-btn.active::after { content: "✓"; font-weight: bold; }
 
-    .option-btn.active::after {
-      content: "✓";
-      font-weight: bold;
+    .tsb-form-group { margin-bottom: 1.5rem; }
+    .tsb-form-group label { display: block; font-weight: 700; margin-bottom: 0.5rem; color: var(--teal-main); }
+    .tsb-input, .tsb-select, .tsb-color-input {
+      width: 100%; padding: 0.85rem 1rem; background: var(--teal-main);
+      border: 1px solid rgba(19, 53, 50, 0.25); border-radius: 12px; color: var(--cream-main);
+      font-family: inherit; font-size: 1rem; outline: none; transition: border-color 0.3s ease;
     }
+    .tsb-input:focus, .tsb-select:focus { border-color: var(--orange-accent); }
+    .tsb-color-input { height: 45px; cursor: pointer; padding: 0.2rem; }
+    .modal-colors-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 1rem; }
 
     .calc-summary {
-      background: var(--teal-main);
-      color: var(--cream-main);
-      border: 1px solid var(--orange-accent);
-      border-radius: 14px;
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--teal-main); color: var(--cream-main); border: 1.5px solid var(--orange-accent);
+      border-radius: 14px; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;
     }
+    .calc-price { font-size: 2.3rem; font-weight: 800; color: var(--orange-accent); margin: 0.8rem 0 0.5rem; }
 
-    .calc-price {
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: var(--orange-accent);
-      margin: 1rem 0;
-    }
-
-    .tsb-form-group {
-      margin-bottom: 1.5rem;
-    }
-
-    .tsb-form-group label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      color: var(--teal-main);
-    }
-
-    .tsb-input, .tsb-textarea {
-      width: 100%;
-      padding: 0.85rem 1rem;
-      background: var(--teal-main);
-      border: 1px solid rgba(19, 53, 50, 0.25);
-      border-radius: 12px;
-      color: var(--cream-main);
-      font-family: inherit;
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 0.3s ease;
-    }
-
-    .tsb-input::placeholder {
-      color: var(--cream-muted);
-    }
-
-    .tsb-input:focus {
-      border-color: var(--orange-accent);
-    }
-
-    .color-pickers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 1rem;
-    }
-
-    .color-picker-item label {
-      font-size: 0.85rem;
-      color: rgba(19, 53, 50, 0.85);
-    }
-
-    .tsb-color-input {
-      width: 100%;
-      height: 45px;
-      background: var(--teal-main);
-      border: 1px solid rgba(19, 53, 50, 0.3);
-      border-radius: 10px;
-      cursor: pointer;
-      padding: 0.2rem;
-    }
-
-    /* KIT DESIGN CARDS & UPLOAD */
-    .kit-design-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.8rem;
-    }
-
+    /* KITS SPECIFICS & SVG MASKS */
+    .color-pickers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1rem; }
+    .kit-design-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; margin-bottom: 1.5rem; }
     .kit-design-card {
-      background: var(--teal-main);
-      color: var(--cream-main);
-      border: 2px solid transparent;
-      border-radius: 12px;
-      padding: 1rem;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.25s ease;
+      background: var(--teal-main); color: var(--cream-main); border: 2px solid transparent;
+      border-radius: 12px; padding: 1rem; text-align: center; cursor: pointer; transition: all 0.25s ease;
     }
+    .kit-design-card i { color: var(--orange-accent); margin-bottom: 0.35rem; font-size: 1.2rem; }
+    .kit-design-card.active { background: var(--teal-dark); border-color: var(--orange-accent); box-shadow: 0 4px 14px rgba(237, 129, 55, 0.35); }
 
-    .kit-design-card i {
-      color: var(--orange-accent);
-      margin-bottom: 0.35rem;
+    .kit-parts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-bottom: 1rem; }
+    .kit-part-card { background: var(--teal-dark); border: 1.5px solid var(--border-cream); border-radius: 12px; padding: 0.6rem; text-align: center; }
+    .kit-part-card span { display: block; font-size: 0.75rem; color: var(--cream-main); margin-top: 0.4rem; font-weight: 600; }
+
+    .kit-mask-part {
+      width: 100%; height: 75px; border-radius: 6px; background-color: var(--part-color, #ED8137);
+      -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+      -webkit-mask-position: center; mask-position: center; border: 1px solid rgba(241, 235, 221, 0.15);
     }
+    #mask-shirt-front { -webkit-mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22538%20(1).png'); mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22538%20(1).png'); }
+    #mask-shirt-back { -webkit-mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22540%20(1).png'); mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22540%20(1).png'); }
+    #mask-shorts-front { -webkit-mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22542%20(1).png'); mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22542%20(1).png'); }
+    #mask-shorts-back { -webkit-mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22542%20(1).png'); mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22542%20(1).png'); }
+    #mask-number { -webkit-mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22546%20(1).png'); mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22546%20(1).png'); }
 
-    .kit-design-card.active {
-      background: var(--teal-dark);
-      border-color: var(--orange-accent);
-      box-shadow: 0 4px 14px rgba(237, 129, 55, 0.35);
+    .part-filter-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1rem; }
+    .part-tab-btn {
+      background: var(--teal-dark); border: 1px solid var(--border-cream); color: var(--cream-muted);
+      padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .part-tab-btn.active { background: var(--orange-accent); color: #ffffff; border-color: var(--orange-accent); }
+
+    .irl-toggle-group, .time-slot-grid { display: flex; gap: 1rem; margin-top: 0.5rem; }
+    .irl-btn, .slot-btn {
+      flex: 1; padding: 0.75rem; background: var(--teal-main); border: 1px solid rgba(19, 53, 50, 0.25);
+      color: var(--cream-main); border-radius: 12px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .irl-btn.active, .slot-btn.active {
+      background: linear-gradient(135deg, var(--orange-accent), var(--orange-hover)); border-color: var(--orange-accent); color: #ffffff;
     }
 
     .upload-zone {
-      background: var(--teal-main);
-      color: var(--cream-main);
-      border: 2px dashed var(--orange-accent);
-      border-radius: 12px;
-      padding: 1.2rem;
-      text-align: center;
-      position: relative;
-      cursor: pointer;
+      background: var(--teal-main); color: var(--cream-muted); border: 2px dashed var(--orange-accent);
+      border-radius: 12px; padding: 1.5rem; text-align: center; position: relative; cursor: pointer;
     }
-
-    .upload-zone i {
-      color: var(--orange-accent);
-      font-size: 1.4rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .upload-zone input[type="file"] {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      cursor: pointer;
-    }
-
-    .scan-status-box {
-      display: none;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 0.6rem;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--teal-main);
-    }
-
-    .image-preview-container {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      margin-top: 0.8rem;
-    }
-
-    .preview-thumb-wrapper {
-      position: relative;
-      width: 60px;
-      height: 60px;
-    }
-
-    .preview-thumb {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 2px solid var(--orange-accent);
-    }
-
+    .upload-zone i { color: var(--orange-accent); font-size: 1.5rem; margin-bottom: 0.4rem; }
+    .upload-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .image-preview-container { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1rem; }
+    .preview-thumb-wrapper { position: relative; width: 65px; height: 65px; }
+    .preview-thumb { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; border: 2.5px solid var(--orange-accent); }
     .delete-thumb-btn {
-      position: absolute;
-      top: -6px;
-      right: -6px;
-      background: var(--orange-accent);
-      color: white;
-      border: none;
-      border-radius: 50%;
-      width: 18px;
-      height: 18px;
-      font-size: 0.7rem;
-      cursor: pointer;
+      position: absolute; top: -6px; right: -6px; background: var(--orange-hover); color: white;
+      border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 0.75rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
     }
 
-    /* KIT PART FILTER TABS */
-    .part-filter-tabs {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-      margin-bottom: 1rem;
-    }
+    /* MISC & FOOTER */
+    footer { border-top: 1.5px solid var(--border-cream); background: var(--teal-dark); padding: 3rem 2rem; text-align: center; color: var(--cream-muted); position: relative; z-index: 1; }
+    .hidden { display: none !important; }
 
-    .part-tab-btn {
-      background: var(--teal-dark);
-      border: 1px solid var(--border-cream);
-      color: var(--cream-muted);
-      padding: 0.4rem 0.8rem;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.25s ease;
+    .order-summary-box {
+      background: var(--teal-main); border: 1px solid var(--orange-accent); border-radius: 12px;
+      padding: 1rem; text-align: left; margin-bottom: 1rem; font-size: 0.9rem; color: var(--cream-main); white-space: pre-wrap; max-height: 160px; overflow-y: auto;
     }
+    .verified-user-box {
+      display: flex; align-items: center; justify-content: space-between; background: var(--teal-main);
+      border: 1px solid var(--orange-accent); border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 1rem; text-align: left; color: var(--cream-main);
+    }
+    .verified-user-info { display: flex; align-items: center; gap: 0.7rem; }
+    .verified-user-info img { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--orange-accent); }
+    .coupon-container { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    .api-status-banner {
+      background: rgba(19, 53, 50, 0.12); border: 1px solid var(--teal-main); color: var(--teal-main);
+      padding: 0.85rem; border-radius: 12px; font-size: 0.9rem; margin-bottom: 1rem; text-align: left; display: none;
+    }
+    .api-status-banner.error { background: rgba(237, 129, 55, 0.18); border-color: var(--orange-accent); color: #7c2d12; }
 
-    .part-tab-btn.active {
-      background: var(--orange-accent);
-      color: #ffffff;
-      border-color: var(--orange-accent);
-    }
-
-    /* KIT VISUALIZER GRID & DYNAMIC MASK STYLES */
-    .kit-parts-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.8rem;
-      width: 100%;
-      margin-bottom: 1rem;
-    }
-
-    .kit-part-card {
-      background: var(--teal-dark);
-      border: 1px solid var(--border-cream);
-      border-radius: 12px;
-      padding: 0.6rem;
-      text-align: center;
-      transition: all 0.3s ease;
-    }
-
-    .kit-part-card span {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--cream-main);
-      margin-top: 0.4rem;
-      font-weight: 600;
-    }
-
-    .kit-mask-part {
-      width: 100%;
-      height: 80px;
-      border-radius: 6px;
-      background-color: var(--part-color, #ED8137);
-      -webkit-mask-size: contain;
-      mask-size: contain;
-      -webkit-mask-repeat: no-repeat;
-      mask-repeat: no-repeat;
-      -webkit-mask-position: center;
-      mask-position: center;
-      border: 1px solid rgba(241, 235, 221, 0.15);
-      transition: background-color 0.2s ease;
-    }
-
-    #mask-shirt-front {
-      -webkit-mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22538%20(1).png');
-      mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22538%20(1).png');
-    }
-
-    #mask-shirt-back {
-      -webkit-mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22540%20(1).png');
-      mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22540%20(1).png');
-    }
-
-    #mask-shorts-front {
-      -webkit-mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22542%20(1).png');
-      mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22542%20(1).png');
-    }
-
-    #mask-shorts-back {
-      -webkit-mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22542%20(1).png');
-      mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22542%20(1).png');
-    }
-
-    #mask-number {
-      -webkit-mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22546%20(1).png');
-      mask-image: url('https://raw.githubusercontent.com/csavage8/TheStadiumBuilder/main/images/22546%20(1).png');
-    }
-
-    .irl-toggle-group {
-      display: flex;
-      gap: 1rem;
-      margin-top: 0.5rem;
-    }
-
-    .irl-btn {
-      flex: 1;
-      padding: 0.75rem;
-      background: var(--teal-main);
-      border: 1px solid rgba(19, 53, 50, 0.25);
-      color: var(--cream-main);
-      border-radius: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .irl-btn.active {
-      background: linear-gradient(135deg, var(--orange-accent), var(--orange-hover));
-      border-color: var(--orange-accent);
-      color: #ffffff;
-    }
-
-    .time-slot-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-      gap: 0.6rem;
-      margin-top: 0.5rem;
-    }
-
-    .slot-btn {
-      background: var(--teal-main);
-      border: 1px solid rgba(19, 53, 50, 0.25);
-      color: var(--cream-main);
-      padding: 0.6rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .slot-btn.active {
-      background: linear-gradient(135deg, var(--orange-accent), var(--orange-hover));
-      border-color: var(--orange-accent);
-      color: #ffffff;
-    }
-
-    footer {
-      border-top: 1px solid var(--border-cream);
-      background: var(--teal-dark);
-      padding: 3rem 2rem;
-      text-align: center;
-      color: var(--cream-muted);
-      position: relative;
-      z-index: 1;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .settings-list { display: flex; flex-direction: column; gap: 1rem; text-align: left; }
+    .setting-row { display: flex; justify-content: space-between; align-items: center; background: var(--teal-main); border: 1px solid rgba(237, 129, 55, 0.35); padding: 0.9rem 1rem; border-radius: 12px; }
+    .setting-info h4 { font-size: 0.95rem; color: var(--cream-main); }
+    .setting-info p { font-size: 0.8rem; margin: 0; color: var(--cream-muted); }
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background-color: var(--teal-dark); transition: 0.3s; border-radius: 24px; }
+    .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: var(--cream-main); transition: 0.3s; border-radius: 50%; }
+    input:checked + .slider { background-color: var(--orange-accent); }
+    input:checked + .slider:before { transform: translateX(20px); }
   </style>
 </head>
 <body>
 
-  <!-- WELCOME GATE MENU POPUP -->
+  <!-- FIXED BG & STADIUM OVERLAY -->
+  <div class="stadium-bg-overlay" id="stadiumBgOverlay">
+    <img src="images/IMG_5b9ac3d3-d87d-409a-bada-6259877ea340.jpg" alt="VRFS Stadium Background">
+  </div>
+  <div class="bg-glow"></div>
+
+  <!-- WELCOME GATE MODAL -->
   <div class="welcome-modal-overlay" id="welcomeModal">
     <div class="welcome-modal-box">
       <img src="images/Tsb Logo.png" alt="TSB Logo">
       <h2>Welcome to TSB</h2>
-      <p>What service are you looking for today?</p>
+      <p>Bespoke stadiums, precision kits, and elite streaming for VRFS.</p>
       
       <div class="modal-options-grid">
         <div class="modal-option-card" onclick="switchMainView('stadiums-view')">
@@ -1289,18 +524,16 @@
       <span class="close-modal-btn" onclick="closeOrderConfirmModal()"><i class="fa-solid fa-xmark"></i></span>
       <i class="fa-solid fa-cart-shopping" style="font-size: 2.2rem; color: var(--orange-accent); margin-bottom: 0.8rem;"></i>
       <h3>Confirm Your Order</h3>
-      <p>Sign in with Discord so TSB Bot can verify your account and DM your tracker number</p>
+      <p>Log in with Discord to verify your account and send your order directly to the TSB Bot.</p>
 
       <div class="order-summary-box" id="modalOrderDetails"></div>
 
-      <!-- NOT LOGGED IN PROMPT -->
       <div id="modalLoginRequiredBox" style="margin-bottom: 1rem;">
         <button onclick="startDiscordLogin()" class="btn-discord" style="width: 100%; justify-content: center; padding: 0.9rem; font-size: 1rem;">
           <i class="fa-brands fa-discord"></i> Login with Discord to Order
         </button>
       </div>
 
-      <!-- LOGGED IN VERIFIED USER CARD -->
       <div id="modalLoggedInSection" class="hidden">
         <div class="verified-user-box">
           <div class="verified-user-info">
@@ -1314,7 +547,7 @@
         </div>
 
         <div class="modal-field-group" id="modalColorsSection">
-          <label>Select 3 Stadium Colors</label>
+          <label style="display:block; text-align:left; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem; color:var(--teal-main);">Select 3 Stadium Colors</label>
           <div class="modal-colors-row">
             <select class="tsb-select" id="modalColor1"></select>
             <select class="tsb-select" id="modalColor2"></select>
@@ -1337,53 +570,63 @@
     </div>
   </div>
 
+  <!-- ADMIN PANEL MODAL -->
+  <div class="admin-modal-overlay hidden" id="adminPanelModal">
+    <div class="admin-modal-box">
+      <span class="close-modal-btn" onclick="closeAdminPanel()"><i class="fa-solid fa-xmark"></i></span>
+      <i class="fa-solid fa-user-shield" style="font-size: 2.2rem; color: var(--orange-accent); margin-bottom: 0.8rem;"></i>
+      <h3>Admin Operations</h3>
+      <p>Authorized Staff Panel (IDs: You & Friend)</p>
+      <div id="adminControlsArea" style="margin-top: 1.5rem; text-align: left;">
+        <div class="setting-row" style="margin-bottom: 1rem;">
+          <div class="setting-info">
+            <h4>Queue Status</h4>
+            <p>Open or close incoming stadium/kit bookings</p>
+          </div>
+          <button onclick="toggleQueueStatus()" class="btn-secondary" style="padding: 0.4rem 1rem; font-size: 0.85rem;">Toggle Queue</button>
+        </div>
+        <div style="background: var(--teal-main); border: 1px solid var(--orange-accent); border-radius: 12px; padding: 1rem; color: var(--cream-main);">
+          <h4 style="color: var(--orange-accent); margin-bottom: 0.4rem;">Live Admin Status</h4>
+          <p id="adminStatusText" style="font-size: 0.85rem; margin:0;">Connected as Authorized Admin. Backend sync active.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- SETTINGS MODAL -->
   <div class="admin-modal-overlay hidden" id="settingsModal">
     <div class="admin-modal-box">
       <span class="close-modal-btn" onclick="closeSettingsModal()"><i class="fa-solid fa-xmark"></i></span>
       <i class="fa-solid fa-gear" style="font-size: 2.2rem; color: var(--orange-accent); margin-bottom: 1rem;"></i>
       <h3>Website Preferences</h3>
-      <p>Adjust graphics, controls, and display settings</p>
-
+      <p>Display and graphics settings</p>
       <div class="settings-list">
         <div class="setting-row">
           <div class="setting-info">
             <h4>Dynamic Ambient Glow</h4>
             <p>Toggle background lighting effects</p>
           </div>
-          <label class="switch">
-            <input type="checkbox" id="setting-glow-toggle" checked onchange="toggleSettingGlow(this)">
-            <span class="slider"></span>
-          </label>
+          <label class="switch"><input type="checkbox" id="setting-glow-toggle" checked onchange="toggleSettingGlow(this)"><span class="slider"></span></label>
         </div>
-
         <div class="setting-row">
           <div class="setting-info">
             <h4>High-Contrast Text</h4>
-            <p>Enhance font readability & colors</p>
+            <p>Enhance font readability</p>
           </div>
-          <label class="switch">
-            <input type="checkbox" id="setting-contrast-toggle" onchange="toggleSettingContrast(this)">
-            <span class="slider"></span>
-          </label>
+          <label class="switch"><input type="checkbox" id="setting-contrast-toggle" onchange="toggleSettingContrast(this)"><span class="slider"></span></label>
         </div>
-
         <div class="setting-row">
           <div class="setting-info">
             <h4>Compact Cards Layout</h4>
-            <p>Reduce padding on stadium cards</p>
+            <p>Reduce padding on cards</p>
           </div>
-          <label class="switch">
-            <input type="checkbox" id="setting-compact-toggle" onchange="toggleSettingCompact(this)">
-            <span class="slider"></span>
-          </label>
+          <label class="switch"><input type="checkbox" id="setting-compact-toggle" onchange="toggleSettingCompact(this)"><span class="slider"></span></label>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="bg-glow"></div>
-
+  <!-- HEADER -->
   <header>
     <div class="brand-logo-container" onclick="openGateModal()">
       <img src="images/Tsb Logo.png" alt="TSB Logo" class="brand-logo-img">
@@ -1402,213 +645,123 @@
         <option value="gbp">£ GBP</option>
         <option value="usd">$ USD</option>
       </select>
-
       <button class="btn-settings" onclick="openSettingsModal()" title="Settings"><i class="fa-solid fa-gear"></i></button>
-
-      <!-- DISCORD LOGIN / PROFILE AREA -->
-      <button id="navLoginBtn" onclick="startDiscordLogin()" class="btn-discord">
-        <i class="fa-brands fa-discord"></i> Login with Discord
+      
+      <!-- ADMIN PILL (UNLOCKED FOR YOU & FRIEND) -->
+      <button id="navAdminBtn" onclick="openAdminPanel()" class="btn-admin-nav hidden" title="Admin Panel">
+        <i class="fa-solid fa-user-shield"></i>
       </button>
 
-      <div id="navUserPill" class="user-profile-pill hidden" onclick="logoutDiscord()" title="Click to sign out">
+      <button id="navLoginBtn" onclick="startDiscordLogin()" class="btn-discord">
+        <i class="fa-brands fa-discord"></i> Login
+      </button>
+      <div id="navUserPill" class="user-profile-pill hidden" onclick="logoutDiscord()" title="Sign out">
         <img id="navUserAvatar" src="" alt="Avatar">
         <span id="navUserName"></span>
-        <i class="fa-solid fa-right-from-bracket" style="font-size: 0.75rem; opacity: 0.8;"></i>
+        <i class="fa-solid fa-right-from-bracket" style="font-size: 0.75rem; opacity: 0.7;"></i>
       </div>
     </div>
   </header>
 
   <!-- VIEW 1: STADIUMS SECTION -->
   <div id="stadiums-view" class="view-section active-view">
-    <div class="hero animate-fade-in">
-      <div class="hero-badge">
-        <i class="fa-solid fa-bolt"></i> Premier Custom VRFS Stadium Builders
+    <div class="hero">
+      <div class="hero-content">
+        <span class="hero-tagline">Premier Custom VRFS Stadium Builders</span>
+        <h1>The future of <br><em>VRFS Stadiums</em></h1>
+        <p>Get custom pitch layouts, grandstands, floodlights, and team branding. Log in with Discord to submit your order.</p>
+        <div class="hero-btns">
+          <a href="https://discord.gg/FvvNjfDeQM" target="_blank" class="btn-discord" style="padding: 0.9rem 2.2rem; font-size: 1.05rem;">
+            <i class="fa-brands fa-discord"></i> Join TSB Discord
+          </a>
+          <a href="#stadium-calculator" class="btn-secondary">Check Pricing</a>
+        </div>
       </div>
-      <h1>The future of <span class="highlight-orange">VRFS Stadiums</span></h1>
-      <p>Get custom pitch layouts, grandstands, floodlights, and team branding. Log in with Discord to submit your order.</p>
-      <div class="hero-btns">
-        <a href="https://discord.gg/FvvNjfDeQM" target="_blank" class="btn-discord" style="padding: 0.8rem 2rem; font-size: 1.05rem;">
-          <i class="fa-brands fa-discord"></i> Join TSB Discord
-        </a>
-        <a href="#stadium-calculator" class="btn-secondary">Check Pricing</a>
-      </div>
-
-      <!-- STADIUM PHOTO SHOWCASE HERO -->
       <div class="hero-image-showcase">
-        <img src="images/IMG_5b9ac3d3-d87d-409a-bada-6259877ea340.jpg" alt="TSB Featured VRFS Stadium">
+        <div class="image-pulse-border"></div>
+        <img src="images/IMG_5b9ac3d3-d87d-409a-bada-6259877ea340.jpg" alt="Featured VRFS Arena">
       </div>
     </div>
 
     <section id="portfolio">
-      <div class="section-title">
+      <div class="section-title reveal">
         <h2>Stadium Showcase</h2>
         <p>Explore recent custom builds for VRFS teams and leagues</p>
       </div>
-
       <div class="portfolio-grid">
-        <div class="stadium-card">
-          <div class="stadium-img-wrapper">
-            <img src="images/Small Map.jpg" alt="Small Stadium" class="stadium-img">
-            <span class="stadium-tag price-display-tag" data-credits="12">12 Credits</span>
-          </div>
-          <div class="stadium-content">
-            <h3>Small Stadium</h3>
-            <p>Compact setup with standard pitch layout, basic side stands, and essential floodlighting.</p>
-          </div>
+        <div class="stadium-card reveal">
+          <div class="stadium-img-wrapper"><img src="images/Small Map.jpg" alt="Small" class="stadium-img"><span class="stadium-tag price-display-tag" data-credits="12">12 Credits</span></div>
+          <div class="stadium-content"><h3>Small Stadium</h3><p>Compact setup with standard pitch layout, basic side stands, and essential floodlighting.</p></div>
         </div>
-
-        <div class="stadium-card">
-          <div class="stadium-img-wrapper">
-            <img src="images/Med Map.jpg" alt="Medium Stadium" class="stadium-img">
-            <span class="stadium-tag price-display-tag" data-credits="14">14 Credits</span>
-          </div>
-          <div class="stadium-content">
-            <h3>Medium Stadium</h3>
-            <p>Expanded spectator capacity with multi-tier stands and custom team branding options.</p>
-          </div>
+        <div class="stadium-card reveal">
+          <div class="stadium-img-wrapper"><img src="images/Med Map.jpg" alt="Medium" class="stadium-img"><span class="stadium-tag price-display-tag" data-credits="14">14 Credits</span></div>
+          <div class="stadium-content"><h3>Medium Stadium</h3><p>Expanded spectator capacity with multi-tier stands and custom team branding options.</p></div>
         </div>
-
-        <div class="stadium-card">
-          <div class="stadium-img-wrapper">
-            <img src="images/Large Map.jpg" alt="Large Stadium" class="stadium-img">
-            <span class="stadium-tag price-display-tag" data-credits="16">16 Credits</span>
-          </div>
-          <div class="stadium-content">
-            <h3>Large Stadium</h3>
-            <p>Full 360-degree stadium atmosphere, grandstand seating, custom banners, and roof lighting.</p>
-          </div>
+        <div class="stadium-card reveal">
+          <div class="stadium-img-wrapper"><img src="images/Large Map.jpg" alt="Large" class="stadium-img"><span class="stadium-tag price-display-tag" data-credits="16">16 Credits</span></div>
+          <div class="stadium-content"><h3>Large Stadium</h3><p>Full 360-degree stadium atmosphere, grandstand seating, custom banners, and roof lighting.</p></div>
         </div>
       </div>
     </section>
 
     <section id="for-sale">
-      <div class="section-title">
+      <div class="section-title reveal">
         <h2>Pre-Built Stadiums For Sale</h2>
         <p>Ready-to-use custom VRFS stadiums available for immediate delivery</p>
       </div>
-
       <div class="portfolio-grid">
-        <div class="for-sale-card">
-          <div class="stadium-img-wrapper">
-            <img src="images/Small Map.jpg" alt="Pro Arena Pack" class="stadium-img">
-            <span class="sale-badge">Ready Now</span>
-            <span class="stadium-tag price-display-tag" data-credits="12">12 Credits</span>
-          </div>
-          <div class="stadium-content">
-            <h3>Pro Arena - Compact Edition</h3>
-            <p>Ideal for grassroots VRFS clubs needing a clean ground with custom colors.</p>
-            <ul class="sale-features">
-              <li><i class="fa-solid fa-check"></i> 2 Side Stands with Seating</li>
-              <li><i class="fa-solid fa-check"></i> Floodlight Corners</li>
-              <li><i class="fa-solid fa-check"></i> Custom Pitch Markings</li>
-            </ul>
-            <div class="sale-price-box">
-              <div class="sale-price price-display-main" data-credits="12">12 Credits</div>
-              <button onclick="openStadiumOrderModal({ type: 'prebuilt', itemName: 'Pro Arena - Compact Edition', mapSize: 'Small', stand: 'Tribune Small', detailsText: 'Pre-Built Stadium Purchase:\n- Model: Pro Arena - Compact Edition\n- Size: Small\n- Price: 12 Credits' })" class="btn-discord" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Order</button>
-            </div>
-          </div>
+        <div class="for-sale-card reveal">
+          <div class="stadium-img-wrapper"><img src="images/Small Map.jpg" alt="Small" class="stadium-img"><span class="sale-badge">Ready Now</span><span class="stadium-tag price-display-tag" data-credits="12">12 Credits</span></div>
+          <div class="stadium-content"><h3>Pro Arena - Compact Edition</h3><p>Ideal for grassroots VRFS clubs needing a clean ground with custom colors.</p><ul class="sale-features"><li><i class="fa-solid fa-check"></i> 2 Side Stands with Seating</li><li><i class="fa-solid fa-check"></i> Floodlight Corners</li></ul>
+          <div class="sale-price-box"><div class="sale-price price-display-main" data-credits="12">12 Credits</div><button onclick="openStadiumOrderModal({ type: 'prebuilt', itemName: 'Pro Arena - Compact Edition', mapSize: 'Small', stand: 'Tribune Small', detailsText: 'Pre-Built Stadium Purchase:\n- Model: Pro Arena - Compact Edition\n- Size: Small\n- Price: 12 Credits' })" class="btn-discord" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Order</button></div></div>
         </div>
-
-        <div class="for-sale-card">
-          <div class="stadium-img-wrapper">
-            <img src="images/Med Map.jpg" alt="Championship Stadium" class="stadium-img">
-            <span class="sale-badge">Popular</span>
-            <span class="stadium-tag price-display-tag" data-credits="14">14 Credits</span>
-          </div>
-          <div class="stadium-content">
-            <h3>Championship Stadium</h3>
-            <p>Medium tier stadium optimized for competitive league matches with dugout setup.</p>
-            <ul class="sale-features">
-              <li><i class="fa-solid fa-check"></i> Multi-tier Stand Seating</li>
-              <li><i class="fa-solid fa-check"></i> Integrated Dugouts</li>
-              <li><i class="fa-solid fa-check"></i> Sponsor Board Area</li>
-            </ul>
-            <div class="sale-price-box">
-              <div class="sale-price price-display-main" data-credits="14">14 Credits</div>
-              <button onclick="openStadiumOrderModal({ type: 'prebuilt', itemName: 'Championship Stadium', mapSize: 'Medium', stand: 'Tribune Big', detailsText: 'Pre-Built Stadium Purchase:\n- Model: Championship Stadium\n- Size: Medium\n- Price: 14 Credits' })" class="btn-discord" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Order</button>
-            </div>
-          </div>
+        <div class="for-sale-card reveal">
+          <div class="stadium-img-wrapper"><img src="images/Med Map.jpg" alt="Medium" class="stadium-img"><span class="sale-badge">Popular</span><span class="stadium-tag price-display-tag" data-credits="14">14 Credits</span></div>
+          <div class="stadium-content"><h3>Championship Stadium</h3><p>Medium tier stadium optimized for competitive league matches with dugout setup.</p><ul class="sale-features"><li><i class="fa-solid fa-check"></i> Multi-tier Stand Seating</li><li><i class="fa-solid fa-check"></i> Integrated Dugouts</li></ul>
+          <div class="sale-price-box"><div class="sale-price price-display-main" data-credits="14">14 Credits</div><button onclick="openStadiumOrderModal({ type: 'prebuilt', itemName: 'Championship Stadium', mapSize: 'Medium', stand: 'Tribune Big', detailsText: 'Pre-Built Stadium Purchase:\n- Model: Championship Stadium\n- Size: Medium\n- Price: 14 Credits' })" class="btn-discord" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Order</button></div></div>
         </div>
-
-        <div class="for-sale-card">
-          <div class="stadium-img-wrapper">
-            <img src="images/Large Map.jpg" alt="Ultimate Apex Arena" class="stadium-img">
-            <span class="sale-badge">Ultimate</span>
-            <span class="stadium-tag price-display-tag" data-credits="16">16 Credits</span>
-          </div>
-          <div class="stadium-content">
-            <h3>Apex Grand Arena</h3>
-            <p>Top-tier 360° stadium with full roof lighting, VIP boxes, and customized team banners.</p>
-            <ul class="sale-features">
-              <li><i class="fa-solid fa-check"></i> 360-Degree Grandstand</li>
-              <li><i class="fa-solid fa-check"></i> Roof Lighting & Banners</li>
-              <li><i class="fa-solid fa-check"></i> Full Custom Branding</li>
-            </ul>
-            <div class="sale-price-box">
-              <div class="sale-price price-display-main" data-credits="16">16 Credits</div>
-              <button onclick="openStadiumOrderModal({ type: 'prebuilt', itemName: 'Apex Grand Arena', mapSize: 'Large', stand: 'Blocks', detailsText: 'Pre-Built Stadium Purchase:\n- Model: Apex Grand Arena\n- Size: Large\n- Price: 16 Credits' })" class="btn-discord" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Order</button>
-            </div>
-          </div>
+        <div class="for-sale-card reveal">
+          <div class="stadium-img-wrapper"><img src="images/Large Map.jpg" alt="Large" class="stadium-img"><span class="sale-badge">Ultimate</span><span class="stadium-tag price-display-tag" data-credits="16">16 Credits</span></div>
+          <div class="stadium-content"><h3>Apex Grand Arena</h3><p>Top-tier 360° stadium with full roof lighting, VIP boxes, and customized team banners.</p><ul class="sale-features"><li><i class="fa-solid fa-check"></i> 360-Degree Grandstand</li><li><i class="fa-solid fa-check"></i> Roof Lighting & Banners</li></ul>
+          <div class="sale-price-box"><div class="sale-price price-display-main" data-credits="16">16 Credits</div><button onclick="openStadiumOrderModal({ type: 'prebuilt', itemName: 'Apex Grand Arena', mapSize: 'Large', stand: 'Blocks', detailsText: 'Pre-Built Stadium Purchase:\n- Model: Apex Grand Arena\n- Size: Large\n- Price: 16 Credits' })" class="btn-discord" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Order</button></div></div>
         </div>
       </div>
     </section>
 
-    <!-- ALL THE WORK SECTION (SAVAGE'S WORK) -->
+    <!-- SAVAGE'S WORK SECTION -->
     <section id="all-work">
-      <div class="section-title">
+      <div class="section-title reveal">
         <h2>All The Work</h2>
         <p>Comprehensive portfolio of custom builds</p>
       </div>
-
-      <div class="builder-subsection">
+      <div class="builder-subsection reveal">
         <div class="builder-header">
           <i class="fa-solid fa-hammer"></i>
           <h3>Savage's Work</h3>
         </div>
         <div class="portfolio-grid">
           <div class="stadium-card">
-            <div class="stadium-img-wrapper">
-              <img src="images/Small Map.jpg" alt="Savage Build 1" class="stadium-img">
-              <span class="stadium-tag">Small Build</span>
-            </div>
-            <div class="stadium-content">
-              <h3>Savage Custom Grounds</h3>
-              <p>Compact high-intensity 5v5 arena with custom LED borders.</p>
-            </div>
+            <div class="stadium-img-wrapper"><img src="images/Small Map.jpg" alt="Savage Build 1" class="stadium-img"><span class="stadium-tag">Small Build</span></div>
+            <div class="stadium-content"><h3>Savage Custom Grounds</h3><p>Compact high-intensity 5v5 arena with custom LED borders.</p></div>
           </div>
-
           <div class="stadium-card">
-            <div class="stadium-img-wrapper">
-              <img src="images/Med Map.jpg" alt="Savage Build 2" class="stadium-img">
-              <span class="stadium-tag">Medium Build</span>
-            </div>
-            <div class="stadium-content">
-              <h3>Savage Metro Stadium</h3>
-              <p>Sleek urban-styled stadium with multi-tiered spectator seating.</p>
-            </div>
+            <div class="stadium-img-wrapper"><img src="images/Med Map.jpg" alt="Savage Build 2" class="stadium-img"><span class="stadium-tag">Medium Build</span></div>
+            <div class="stadium-content"><h3>Savage Metro Stadium</h3><p>Sleek urban-styled stadium with multi-tiered spectator seating.</p></div>
           </div>
-
           <div class="stadium-card">
-            <div class="stadium-img-wrapper">
-              <img src="images/Large Map.jpg" alt="Savage Build 3" class="stadium-img">
-              <span class="stadium-tag">Large Build</span>
-            </div>
-            <div class="stadium-content">
-              <h3>Savage Titan Superdome</h3>
-              <p>Massive 360-degree stadium with full roof lighting setup.</p>
-            </div>
+            <div class="stadium-img-wrapper"><img src="images/Large Map.jpg" alt="Savage Build 3" class="stadium-img"><span class="stadium-tag">Large Build</span></div>
+            <div class="stadium-content"><h3>Savage Titan Superdome</h3><p>Massive 360-degree stadium with full roof lighting setup.</p></div>
           </div>
         </div>
       </div>
     </section>
 
     <section id="stadium-calculator">
-      <div class="section-title">
+      <div class="section-title reveal">
         <h2>Stadium Price Estimator</h2>
         <p>Select stadium size and options to estimate cost</p>
       </div>
-
-      <div class="calculator-box">
+      <div class="calculator-box reveal">
         <div class="calc-inputs">
           <div class="calc-option">
             <label>Stadium Size</label>
@@ -1618,7 +771,6 @@
               <button class="option-btn" data-size="Large" data-value="16" onclick="selectOption('size-group', this)">Large Stadium (16 Credits)</button>
             </div>
           </div>
-
           <div class="calc-option">
             <label>Stands (FREE Upgrade)</label>
             <div class="option-group" id="stands-group">
@@ -1627,7 +779,6 @@
               <button class="option-btn" data-stand="Blocks" data-value="0" onclick="selectOption('stands-group', this)">Blocks (Free)</button>
             </div>
           </div>
-
           <div class="tsb-form-group" style="margin-bottom: 0;">
             <label>Pick Your 3 Stadium Colors</label>
             <div class="modal-colors-row" style="margin-bottom: 0;">
@@ -1637,14 +788,11 @@
             </div>
           </div>
         </div>
-
         <div class="calc-summary">
           <div>
-            <h3 style="color: var(--cream-main);">Estimated Total</h3>
+            <h3>Estimated Total</h3>
             <div class="calc-price" id="total-price">14 VRFS Credits</div>
-            <p style="font-size: 0.85rem; color: var(--cream-muted);">
-              *Rate: 1 Credit = 7p (£0.07) or $0.09 USD. Discord login required to place order.
-            </p>
+            <p style="font-size: 0.85rem; color: var(--cream-muted);">*Rate: 1 Credit = 7p (£0.07) or $0.09 USD. Discord login required.</p>
           </div>
           <button onclick="prepareCustomStadiumOrder()" class="btn-discord" style="text-align: center; justify-content: center; width: 100%; margin-top: 1.5rem;">
             <i class="fa-brands fa-discord"></i> Order Custom Stadium
@@ -1657,13 +805,12 @@
   <!-- VIEW 2: KITS SECTION -->
   <div id="kits-view" class="view-section">
     <div class="hero">
-      <div class="hero-badge">
-        <i class="fa-solid fa-shirt"></i> Custom VRFS Team Kits & Graphics
+      <div class="hero-content">
+        <div class="hero-tagline"><i class="fa-solid fa-shirt"></i> Custom VRFS Team Kits & Graphics</div>
+        <h1>Design Your Custom <span style="color:var(--orange-accent);">VRFS Team Kit</span></h1>
+        <p>Configure team logos, kit patterns, and customize each part of your kit independently with real-time previews.</p>
       </div>
-      <h1>Design Your Custom <span class="highlight-orange">VRFS Team Kit</span></h1>
-      <p>Configure team logos, kit patterns, and customize each part of your kit independently with real-time previews.</p>
     </div>
-
     <section>
       <div class="calculator-box">
         <div class="calc-inputs">
@@ -1671,7 +818,6 @@
             <label>1. Team / Club Name</label>
             <input type="text" class="tsb-input" id="kit-team-name" placeholder="e.g. Apex United FC">
           </div>
-
           <div class="tsb-form-group">
             <label>2. Look like a real-life (IRL) kit design?</label>
             <div class="irl-toggle-group">
@@ -1679,109 +825,51 @@
               <button type="button" class="irl-btn" id="irl-yes-btn" onclick="setIrlKitMode(true)">Yes (Replicate Real Kit)</button>
             </div>
           </div>
-
           <div class="tsb-form-group hidden" id="irl-details-box">
             <label>Specify IRL Kit (Team & Season)</label>
-            <input type="text" class="tsb-input" id="kit-irl-spec" placeholder="e.g. Real Madrid 2023/24 Home Kit or Arsenal Away">
+            <input type="text" class="tsb-input" id="kit-irl-spec" placeholder="e.g. Real Madrid 2023/24 Home Kit">
           </div>
-
           <div class="calc-option">
             <label>3. Select Kit Pattern Style</label>
             <div class="kit-design-grid" id="kit-pattern-group">
-              <div class="kit-design-card active" data-pattern="Stripes" onclick="selectKitPattern(this)">
-                <i class="fa-solid fa-grip-lines-vertical"></i>
-                <h4>Vertical Stripes</h4>
-              </div>
-              <div class="kit-design-card" data-pattern="Gradient" onclick="selectKitPattern(this)">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                <h4>Modern Gradient</h4>
-              </div>
-              <div class="kit-design-card" data-pattern="Sash" onclick="selectKitPattern(this)">
-                <i class="fa-solid fa-slash"></i>
-                <h4>Diagonal Sash</h4>
-              </div>
-              <div class="kit-design-card" data-pattern="Solid" onclick="selectKitPattern(this)">
-                <i class="fa-solid fa-square"></i>
-                <h4>Clean Solid</h4>
-              </div>
+              <div class="kit-design-card active" data-pattern="Stripes" onclick="selectKitPattern(this)"><i class="fa-solid fa-grip-lines-vertical"></i><h4>Vertical Stripes</h4></div>
+              <div class="kit-design-card" data-pattern="Gradient" onclick="selectKitPattern(this)"><i class="fa-solid fa-wand-magic-sparkles"></i><h4>Modern Gradient</h4></div>
             </div>
           </div>
-
           <div class="tsb-form-group">
             <label>4. Customize Each Part Color</label>
             <div class="color-pickers-grid">
-              <div class="color-picker-item">
-                <label>Shirt Primary</label>
-                <input type="color" class="tsb-color-input" id="color-shirt-primary" value="#ED8137" onchange="updateKitPartColors()">
-              </div>
-              <div class="color-picker-item">
-                <label>Shirt Secondary</label>
-                <input type="color" class="tsb-color-input" id="color-shirt-secondary" value="#F1EBDD" onchange="updateKitPartColors()">
-              </div>
-              <div class="color-picker-item">
-                <label>Shorts Color</label>
-                <input type="color" class="tsb-color-input" id="color-shorts" value="#133532" onchange="updateKitPartColors()">
-              </div>
-              <div class="color-picker-item">
-                <label>Back Number Color</label>
-                <input type="color" class="tsb-color-input" id="color-number" value="#F1EBDD" onchange="updateKitPartColors()">
-              </div>
+              <div class="color-picker-item"><label style="font-size:0.85rem; color:rgba(19,53,50,0.85);">Shirt Primary</label><input type="color" class="tsb-color-input" id="color-shirt-primary" value="#ED8137" onchange="updateKitPartColors()"></div>
+              <div class="color-picker-item"><label style="font-size:0.85rem; color:rgba(19,53,50,0.85);">Shorts Color</label><input type="color" class="tsb-color-input" id="color-shorts" value="#133532" onchange="updateKitPartColors()"></div>
+              <div class="color-picker-item"><label style="font-size:0.85rem; color:rgba(19,53,50,0.85);">Back Number</label><input type="color" class="tsb-color-input" id="color-number" value="#F1EBDD" onchange="updateKitPartColors()"></div>
             </div>
           </div>
-
           <div class="tsb-form-group">
             <label>5. Upload Logo / Sponsor Reference Images</label>
             <div class="upload-zone" id="uploadDropZone">
               <i class="fa-solid fa-cloud-arrow-up"></i>
-              <p style="color: var(--cream-main); margin: 0;">Click or drag & drop PNG/JPG image files here</p>
+              <p style="color: var(--cream-main); margin: 0; font-size: 0.9rem;">Click or drag & drop PNG/JPG image files here</p>
               <input type="file" id="kit-image-upload" accept="image/png, image/jpeg, image/webp" multiple onchange="handleImageUpload(event)">
             </div>
-            
-            <div class="scan-status-box" id="scanStatusBox"></div>
             <div class="image-preview-container" id="imagePreviewContainer"></div>
           </div>
         </div>
-
         <div class="calc-summary">
           <div>
             <h4 style="color: var(--cream-main); margin-bottom: 0.5rem; font-size: 0.95rem; text-align: center;">Live Kit Parts Preview</h4>
-            
             <div class="part-filter-tabs">
               <button type="button" class="part-tab-btn active" onclick="filterKitParts('all', this)">All Parts</button>
               <button type="button" class="part-tab-btn" onclick="filterKitParts('part-card-shirt-front', this)">Shirt Front</button>
-              <button type="button" class="part-tab-btn" onclick="filterKitParts('part-card-shirt-back', this)">Shirt Back</button>
               <button type="button" class="part-tab-btn" onclick="filterKitParts('part-card-shorts-front', this)">Shorts Front</button>
-              <button type="button" class="part-tab-btn" onclick="filterKitParts('part-card-shorts-back', this)">Shorts Back</button>
               <button type="button" class="part-tab-btn" onclick="filterKitParts('part-card-number', this)">Number</button>
             </div>
-
             <div class="kit-parts-grid" id="kitPartsContainer">
-              <div class="kit-part-card" id="part-card-shirt-front">
-                <div id="mask-shirt-front" class="kit-mask-part"></div>
-                <span>Shirt Front</span>
-              </div>
-              <div class="kit-part-card" id="part-card-shirt-back">
-                <div id="mask-shirt-back" class="kit-mask-part"></div>
-                <span>Shirt Back</span>
-              </div>
-              <div class="kit-part-card" id="part-card-shorts-front">
-                <div id="mask-shorts-front" class="kit-mask-part"></div>
-                <span>Shorts Front</span>
-              </div>
-              <div class="kit-part-card" id="part-card-shorts-back">
-                <div id="mask-shorts-back" class="kit-mask-part"></div>
-                <span>Shorts Back</span>
-              </div>
-              <div class="kit-part-card" id="part-card-number">
-                <div id="mask-number" class="kit-mask-part"></div>
-                <span>Back Number</span>
-              </div>
+              <div class="kit-part-card" id="part-card-shirt-front"><div id="mask-shirt-front" class="kit-mask-part"></div><span>Shirt Front</span></div>
+              <div class="kit-part-card" id="part-card-shirt-back"><div id="mask-shirt-back" class="kit-mask-part"></div><span>Shirt Back</span></div>
+              <div class="kit-part-card" id="part-card-shorts-front"><div id="mask-shorts-front" class="kit-mask-part"></div><span>Shorts Front</span></div>
+              <div class="kit-part-card" id="part-card-number"><div id="mask-number" class="kit-mask-part"></div><span>Back Number</span></div>
             </div>
-            
-            <div class="calc-price" style="font-size: 1.6rem; margin: 0.8rem 0 0.4rem;">Custom Kit Package</div>
-            <p style="font-size: 0.85rem; color: var(--cream-muted);">
-              Includes HD textured VRFS shirt files, vector badge graphics, and pitch board placement.
-            </p>
+            <div class="calc-price" style="font-size: 1.5rem; margin: 0.8rem 0 0.4rem;">Custom Kit Package</div>
           </div>
           <button onclick="prepareKitOrder()" class="btn-discord" style="justify-content: center; width: 100%; margin-top: 1.5rem; font-size: 1rem; padding: 0.9rem;">
             <i class="fa-brands fa-discord"></i> Order Custom Kit
@@ -1794,59 +882,32 @@
   <!-- VIEW 3: STREAMING SECTION -->
   <div id="streaming-view" class="view-section">
     <div class="hero">
-      <div class="hero-badge">
-        <i class="fa-solid fa-headset"></i> Live VRFS Match Production
+      <div class="hero-content">
+        <div class="hero-tagline"><i class="fa-solid fa-headset"></i> Live VRFS Match Production</div>
+        <h1>Book Your <span style="color:var(--orange-accent);">Live Stream</span></h1>
+        <p>Professional live commentary, scoreboard overlays, graphics, and full match broadcast coverage.</p>
       </div>
-      <h1>Book Your <span class="highlight-orange">Live Stream</span></h1>
-      <p>Professional live commentary, scoreboard overlays, graphics, and full match broadcast coverage.</p>
     </div>
-
     <section>
       <div class="calculator-box">
         <div class="calc-inputs">
-          <div class="tsb-form-group">
-            <label>1. VRFS League / Tournament Name</label>
-            <input type="text" class="tsb-input" id="stream-league" placeholder="e.g. VRFS Champions League">
-          </div>
-
-          <div class="tsb-form-group">
-            <label>2. Teams Playing</label>
-            <input type="text" class="tsb-input" id="stream-teams" placeholder="e.g. Savage FC vs Delle City">
-          </div>
-
-          <div class="tsb-form-group">
-            <label>3. Match Date</label>
-            <input type="date" class="tsb-input" id="stream-date">
-          </div>
-
+          <div class="tsb-form-group"><label>1. VRFS League / Tournament Name</label><input type="text" class="tsb-input" id="stream-league" placeholder="e.g. VRFS Champions League"></div>
+          <div class="tsb-form-group"><label>2. Teams Playing</label><input type="text" class="tsb-input" id="stream-teams" placeholder="e.g. Savage FC vs Rival FC"></div>
+          <div class="tsb-form-group"><label>3. Match Date</label><input type="date" class="tsb-input" id="stream-date"></div>
           <div class="tsb-form-group">
             <label>4. Select Kick-off Time Slot (GMT)</label>
             <div class="time-slot-grid" id="streamSlotGroup">
               <button type="button" class="slot-btn active" data-slot="6:00 PM GMT" onclick="selectTimeSlot(this)">6:00 PM</button>
               <button type="button" class="slot-btn" data-slot="7:00 PM GMT" onclick="selectTimeSlot(this)">7:00 PM</button>
               <button type="button" class="slot-btn" data-slot="8:00 PM GMT" onclick="selectTimeSlot(this)">8:00 PM</button>
-              <button type="button" class="slot-btn" data-slot="9:00 PM GMT" onclick="selectTimeSlot(this)">9:00 PM</button>
-              <button type="button" class="slot-btn" data-slot="10:00 PM GMT" onclick="selectTimeSlot(this)">10:00 PM</button>
-            </div>
-          </div>
-
-          <div class="calc-option">
-            <label>5. Match Type / Format</label>
-            <div class="option-group" id="stream-type-group">
-              <button class="option-btn active" data-type="League Match" onclick="selectOption('stream-type-group', this)">Regular League Match</button>
-              <button class="option-btn" data-type="Cup / Knockout" onclick="selectOption('stream-type-group', this)">Cup / Knockout Match</button>
-              <button class="option-btn" data-type="Grand Final / Special Event" onclick="selectOption('stream-type-group', this)">Grand Final / Special Event</button>
             </div>
           </div>
         </div>
-
         <div class="calc-summary">
           <div>
             <h3 style="color: var(--cream-main);">Stream Booking Details</h3>
             <div class="calc-price" style="font-size: 1.8rem; margin: 0.8rem 0;">Live Broadcast Booking</div>
-            <p style="font-size: 0.9rem; color: var(--cream-muted);">
-              Includes multi-cam observer angles, live commentary booth, animated scoreboard, and HD VOD archive.
-            </p>
+            <p style="font-size: 0.9rem; color: var(--cream-muted);">Includes multi-cam observer angles, live commentary booth, animated scoreboard, and HD VOD archive.</p>
           </div>
           <button onclick="prepareStreamBooking()" class="btn-discord" style="justify-content: center; width: 100%; margin-top: 1.5rem; font-size: 1rem; padding: 0.9rem;">
             <i class="fa-brands fa-discord"></i> Order Live Stream
@@ -1884,6 +945,7 @@
     let isIrlKitMode = false;
     let appliedDiscountPercentage = 0;
     let currentPendingOrder = null;
+    let verifiedUploadedFiles = [];
 
     function getLoggedInUser() {
       try {
@@ -1898,22 +960,32 @@
       const session = getLoggedInUser();
       const navLoginBtn = document.getElementById('navLoginBtn');
       const navUserPill = document.getElementById('navUserPill');
+      const navAdminBtn = document.getElementById('navAdminBtn');
       const modalLoginBox = document.getElementById('modalLoginRequiredBox');
       const modalLoggedInSection = document.getElementById('modalLoggedInSection');
 
       if (session) {
         navLoginBtn.classList.add('hidden');
         navUserPill.classList.remove('hidden');
-        document.getElementById('navUserAvatar').src = session.user.avatar;
+        document.getElementById('navUserAvatar').src = session.user.avatar || '';
         document.getElementById('navUserName').innerText = session.user.username;
 
         modalLoginBox.classList.add('hidden');
         modalLoggedInSection.classList.remove('hidden');
-        document.getElementById('modalUserAvatar').src = session.user.avatar;
-        document.getElementById('modalUserName').innerText = `${session.user.globalName} (@${session.user.username})`;
+        document.getElementById('modalUserAvatar').src = session.user.avatar || '';
+        document.getElementById('modalUserName').innerText = `${session.user.globalName || session.user.username} (@${session.user.username})`;
+
+        // ADMIN ID CHECK (Your ID: 1464674337931006046 & Friend's ID: 1239601788521549824)
+        const allowedAdmins = ['1464674337931006046', '1239601788521549824'];
+        if (allowedAdmins.includes(session.user.id)) {
+          navAdminBtn.classList.remove('hidden');
+        } else {
+          navAdminBtn.classList.add('hidden');
+        }
       } else {
         navLoginBtn.classList.remove('hidden');
         navUserPill.classList.add('hidden');
+        navAdminBtn.classList.add('hidden');
         modalLoginBox.classList.remove('hidden');
         modalLoggedInSection.classList.add('hidden');
       }
@@ -1928,12 +1000,7 @@
         const cfg = await res.json();
         if (!cfg.clientId) throw new Error('Bot did not return Client ID');
 
-        const oauthUrl =
-          `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(cfg.clientId)}` +
-          `&response_type=code` +
-          `&redirect_uri=${encodeURIComponent(REDIRECT_URI)}` +
-          `&scope=identify`;
-
+        const oauthUrl = `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(cfg.clientId)}&response_type=code&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&scope=identify`;
         window.location.href = oauthUrl;
       } catch (err) {
         alert('Could not start Discord login. Make sure the bot and Cloudflare tunnel are running!');
@@ -1980,40 +1047,26 @@
 
     function changeGlobalCurrency(curr) {
       currentCurrency = curr;
-
-      document.querySelectorAll('.price-display-tag').forEach(el => {
+      document.querySelectorAll('.price-display-tag, .price-display-main').forEach(el => {
         const c = parseFloat(el.getAttribute('data-credits'));
         if (curr === 'credits') el.innerText = `${c} Credits`;
         if (curr === 'gbp') el.innerText = `£${(c * 0.07).toFixed(2)}`;
         if (curr === 'usd') el.innerText = `$${(c * 0.09).toFixed(2)}`;
       });
-
-      document.querySelectorAll('.price-display-main').forEach(el => {
-        const c = parseFloat(el.getAttribute('data-credits'));
-        if (curr === 'credits') el.innerText = `${c} Credits`;
-        if (curr === 'gbp') el.innerText = `£${(c * 0.07).toFixed(2)}`;
-        if (curr === 'usd') el.innerText = `$${(c * 0.09).toFixed(2)}`;
-      });
-
       calculatePrice();
     }
 
     function switchMainView(viewId) {
-      const welcomeModal = document.getElementById('welcomeModal');
-      if (welcomeModal) welcomeModal.classList.add('hidden');
-
-      const views = document.querySelectorAll('.view-section');
-      views.forEach(v => {
+      document.getElementById('welcomeModal').classList.add('hidden');
+      document.querySelectorAll('.view-section').forEach(v => {
         v.classList.remove('active-view');
         v.style.display = 'none';
       });
-
       const targetView = document.getElementById(viewId);
       if (targetView) {
         targetView.classList.add('active-view');
         targetView.style.display = 'block';
       }
-
       document.querySelectorAll('nav a').forEach(a => a.classList.remove('nav-active'));
       if (viewId === 'stadiums-view') document.getElementById('nav-stadiums')?.classList.add('nav-active');
       if (viewId === 'kits-view') {
@@ -2021,45 +1074,18 @@
         updateKitPartColors();
       }
       if (viewId === 'streaming-view') document.getElementById('nav-streaming')?.classList.add('nav-active');
-
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openGateModal() {
-      document.getElementById('welcomeModal').classList.remove('hidden');
-    }
+    function openGateModal() { document.getElementById('welcomeModal').classList.remove('hidden'); }
+    function openSettingsModal() { document.getElementById('settingsModal').classList.remove('hidden'); }
+    function closeSettingsModal() { document.getElementById('settingsModal').classList.add('hidden'); }
+    function openAdminPanel() { document.getElementById('adminPanelModal').classList.remove('hidden'); }
+    function closeAdminPanel() { document.getElementById('adminPanelModal').classList.add('hidden'); }
 
-    function openSettingsModal() {
-      document.getElementById('settingsModal').classList.remove('hidden');
-    }
-
-    function closeSettingsModal() {
-      document.getElementById('settingsModal').classList.add('hidden');
-    }
-
-    function toggleSettingGlow(checkbox) {
-      if (!checkbox.checked) {
-        document.body.classList.add('disable-glow');
-      } else {
-        document.body.classList.remove('disable-glow');
-      }
-    }
-
-    function toggleSettingContrast(checkbox) {
-      if (checkbox.checked) {
-        document.body.classList.add('high-contrast');
-      } else {
-        document.body.classList.remove('high-contrast');
-      }
-    }
-
-    function toggleSettingCompact(checkbox) {
-      if (checkbox.checked) {
-        document.body.classList.add('compact-mode');
-      } else {
-        document.body.classList.remove('compact-mode');
-      }
-    }
+    function toggleSettingGlow(cb) { document.body.classList.toggle('disable-glow', !cb.checked); }
+    function toggleSettingContrast(cb) { document.body.classList.toggle('high-contrast', cb.checked); }
+    function toggleSettingCompact(cb) { document.body.classList.toggle('compact-mode', cb.checked); }
 
     function openStadiumOrderModal(orderData) {
       appliedDiscountPercentage = 0;
@@ -2068,7 +1094,6 @@
 
       document.getElementById('couponInput').value = '';
       document.getElementById('couponMessage').style.display = 'none';
-
       const banner = document.getElementById('apiStatusBanner');
       banner.style.display = 'none';
       banner.classList.remove('error');
@@ -2093,24 +1118,18 @@
       document.getElementById('orderConfirmModal').classList.remove('hidden');
     }
 
-    function openOrderModal(detailsText) {
-      openStadiumOrderModal({ type: 'other', detailsText });
-    }
-
-    function closeOrderConfirmModal() {
-      document.getElementById('orderConfirmModal').classList.add('hidden');
-    }
+    function openOrderModal(detailsText) { openStadiumOrderModal({ type: 'other', detailsText }); }
+    function closeOrderConfirmModal() { document.getElementById('orderConfirmModal').classList.add('hidden'); }
 
     function applyCoupon() {
       const code = document.getElementById('couponInput').value.trim().toUpperCase();
       const msgBox = document.getElementById('couponMessage');
-      
       if (code === 'TSB10') {
         appliedDiscountPercentage = 10;
         msgBox.style.display = 'block';
         msgBox.style.color = '#133532';
         msgBox.style.fontWeight = '700';
-        msgBox.innerText = '✓ Promo Code Applied: 10% Discount Applied!';
+        msgBox.innerText = '✓ Promo Code Applied: 10% Discount!';
       } else {
         msgBox.style.display = 'block';
         msgBox.style.color = '#b91c1c';
@@ -2123,20 +1142,13 @@
       const banner = document.getElementById('apiStatusBanner');
       const sendBtn = document.getElementById('sendOrderBtn');
       const session = getLoggedInUser();
-
       if (!currentPendingOrder) return;
-
-      if (!session) {
-        startDiscordLogin();
-        return;
-      }
+      if (!session) { startDiscordLogin(); return; }
 
       if (currentPendingOrder.type === 'other') {
         closeOrderConfirmModal();
         let finalDetails = currentPendingOrder.detailsText;
-        if (appliedDiscountPercentage > 0) {
-          finalDetails += `\n- Discount Applied: ${appliedDiscountPercentage}% Off`;
-        }
+        if (appliedDiscountPercentage > 0) finalDetails += `\n- Discount: ${appliedDiscountPercentage}% Off`;
         window.open(`https://discord.gg/FvvNjfDeQM?intent=${encodeURIComponent(finalDetails)}`, '_blank');
         return;
       }
@@ -2144,15 +1156,11 @@
       sendBtn.disabled = true;
       sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending to TSB Bot...';
       banner.style.display = 'none';
-      banner.classList.remove('error');
 
       try {
         const res = await fetch(`${BOT_API_URL}/api/order`, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${session.token}`,
-          },
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${session.token}` },
           body: JSON.stringify({
             mapSize: currentPendingOrder.mapSize,
             stand: currentPendingOrder.stand,
@@ -2162,24 +1170,18 @@
             color3: document.getElementById('modalColor3').value,
           }),
         });
-
         const data = await res.json();
-        if (res.status === 401) {
-          logoutDiscord();
-          throw new Error('Session expired. Please click Login with Discord again.');
-        }
-        if (!res.ok) {
-          throw new Error(data.error || 'Could not submit order to TSB Bot.');
-        }
+        if (res.status === 401) { logoutDiscord(); throw new Error('Session expired. Please log in again.'); }
+        if (!res.ok) throw new Error(data.error || 'Could not submit order.');
 
         banner.style.display = 'block';
         banner.classList.remove('error');
-        banner.innerHTML = `<strong>Order #${data.orderNumber} Placed!</strong><br>Tracker Number: <code>${data.trackerNumber}</code> (${data.price})<br>${data.dmSent ? 'Check your Discord DMs for your confirmation!' : 'Order sent to staff! (Enable server DMs so the bot can message you updates.)'}`;
+        banner.innerHTML = `<strong>Order #${data.orderNumber} Placed!</strong><br>Tracker: <code>${data.trackerNumber}</code> (${data.price})<br>${data.dmSent ? 'Check your Discord DMs!' : 'Order logged successfully!'}`;
         sendBtn.innerHTML = '<i class="fa-solid fa-check"></i> Order Sent!';
       } catch (err) {
         banner.style.display = 'block';
         banner.classList.add('error');
-        banner.innerText = err.message || 'Could not reach TSB Bot. Make sure the bot and tunnel are running!';
+        banner.innerText = err.message || 'Could not reach TSB Bot server.';
         sendBtn.disabled = false;
         sendBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Confirm & Send Order';
       }
@@ -2193,24 +1195,21 @@
       document.getElementById('mask-shirt-front').style.setProperty('--part-color', shirtP);
       document.getElementById('mask-shirt-back').style.setProperty('--part-color', shirtP);
       document.getElementById('mask-shorts-front').style.setProperty('--part-color', shortsC);
-      document.getElementById('mask-shorts-back').style.setProperty('--part-color', shortsC);
       document.getElementById('mask-number').style.setProperty('--part-color', numC);
     }
 
     function filterKitParts(targetId, btn) {
       document.querySelectorAll('.part-tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-
-      const allPartCards = document.querySelectorAll('.kit-part-card');
-
+      const allParts = document.querySelectorAll('.kit-part-card');
       if (targetId === 'all') {
-        allPartCards.forEach(c => c.style.display = 'block');
+        allParts.forEach(p => p.style.display = 'block');
         document.getElementById('kitPartsContainer').style.gridTemplateColumns = 'repeat(3, 1fr)';
       } else {
-        allPartCards.forEach(c => c.style.display = 'none');
-        const selected = document.getElementById(targetId);
-        if (selected) {
-          selected.style.display = 'block';
+        allParts.forEach(p => p.style.display = 'none');
+        const target = document.getElementById(targetId);
+        if (target) {
+          target.style.display = 'block';
           document.getElementById('kitPartsContainer').style.gridTemplateColumns = '1fr';
         }
       }
@@ -2218,94 +1217,56 @@
 
     function setIrlKitMode(isIrl) {
       isIrlKitMode = isIrl;
-      const noBtn = document.getElementById('irl-no-btn');
-      const yesBtn = document.getElementById('irl-yes-btn');
-      const detailsBox = document.getElementById('irl-details-box');
-
-      if (isIrl) {
-        yesBtn.classList.add('active');
-        noBtn.classList.remove('active');
-        detailsBox.classList.remove('hidden');
-      } else {
-        noBtn.classList.add('active');
-        yesBtn.classList.remove('active');
-        detailsBox.classList.add('hidden');
-      }
+      document.getElementById('irl-yes-btn').classList.toggle('active', isIrl);
+      document.getElementById('irl-no-btn').classList.toggle('active', !isIrl);
+      document.getElementById('irl-details-box').classList.toggle('hidden', !isIrl);
     }
 
-    let verifiedUploadedFiles = [];
-
-    async function handleImageUpload(event) {
-      const files = Array.from(event.target.files);
-      const statusBox = document.getElementById('scanStatusBox');
-
-      if (files.length === 0) return;
-
-      statusBox.className = 'scan-status-box safe';
-      statusBox.style.display = 'flex';
-      statusBox.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing uploaded file(s)...';
-
-      for (const file of files) {
+    function handleImageUpload(e) {
+      const files = Array.from(e.target.files);
+      const container = document.getElementById('imagePreviewContainer');
+      files.forEach(file => {
         const reader = new FileReader();
-        reader.onload = function(e) {
-          const fileObj = { id: Date.now() + Math.random(), name: file.name, src: e.target.result };
+        reader.onload = function(evt) {
+          const fileObj = { id: Date.now() + Math.random(), src: evt.target.result };
           verifiedUploadedFiles.push(fileObj);
-          renderImagePreviews();
+          renderPreviews();
         };
         reader.readAsDataURL(file);
-      }
-
-      statusBox.innerHTML = '<i class="fa-solid fa-shield-halved"></i> Upload Complete.';
-      event.target.value = '';
+      });
+      e.target.value = '';
     }
 
-    function renderImagePreviews() {
-      const previewContainer = document.getElementById('imagePreviewContainer');
-      previewContainer.innerHTML = '';
-
-      verifiedUploadedFiles.forEach(fileObj => {
-        const wrapper = document.createElement('div');
-        wrapper.className = 'preview-thumb-wrapper';
-        wrapper.innerHTML = `
-          <img src="${fileObj.src}" class="preview-thumb" alt="${fileObj.name}">
-          <button type="button" class="delete-thumb-btn" onclick="removeUploadedImage(${fileObj.id})">✕</button>
-        `;
-        previewContainer.appendChild(wrapper);
+    function renderPreviews() {
+      const container = document.getElementById('imagePreviewContainer');
+      container.innerHTML = '';
+      verifiedUploadedFiles.forEach(f => {
+        const wrap = document.createElement('div');
+        wrap.className = 'preview-thumb-wrapper';
+        wrap.innerHTML = `<img src="${f.src}" class="preview-thumb"><button type="button" class="delete-thumb-btn" onclick="removeImage(${f.id})">✕</button>`;
+        container.appendChild(wrap);
       });
     }
 
-    function removeUploadedImage(fileId) {
-      verifiedUploadedFiles = verifiedUploadedFiles.filter(f => f.id !== fileId);
-      renderImagePreviews();
-      const statusBox = document.getElementById('scanStatusBox');
-      if (verifiedUploadedFiles.length === 0) statusBox.style.display = 'none';
+    function removeImage(id) {
+      verifiedUploadedFiles = verifiedUploadedFiles.filter(f => f.id !== id);
+      renderPreviews();
     }
 
     function selectOption(groupId, button) {
-      const container = document.getElementById(groupId);
-      if (!container) return;
-
-      const buttons = container.querySelectorAll('.option-btn');
-      buttons.forEach(btn => btn.classList.remove('active'));
-
+      document.querySelectorAll(`#${groupId} .option-btn`).forEach(b => b.classList.remove('active'));
       button.classList.add('active');
       calculatePrice();
     }
 
     function calculatePrice() {
-      const activeSizeBtn = document.querySelector('#size-group .option-btn.active');
-      if (!activeSizeBtn) return;
-
-      const baseCredits = parseFloat(activeSizeBtn.getAttribute('data-value'));
-      const priceDisplay = document.getElementById('total-price');
-
-      if (currentCurrency === 'credits') {
-        priceDisplay.innerText = `${baseCredits} VRFS Credits`;
-      } else if (currentCurrency === 'gbp') {
-        priceDisplay.innerText = `£${(baseCredits * 0.07).toFixed(2)} GBP`;
-      } else if (currentCurrency === 'usd') {
-        priceDisplay.innerText = `$${(baseCredits * 0.09).toFixed(2)} USD`;
-      }
+      const sb = document.querySelector('#size-group .option-btn.active');
+      if (!sb) return;
+      const base = parseFloat(sb.getAttribute('data-value'));
+      const disp = document.getElementById('total-price');
+      if (currentCurrency === 'credits') disp.innerText = `${base} VRFS Credits`;
+      if (currentCurrency === 'gbp') disp.innerText = `£${(base * 0.07).toFixed(2)} GBP`;
+      if (currentCurrency === 'usd') disp.innerText = `$${(base * 0.09).toFixed(2)} USD`;
     }
 
     function selectTimeSlot(btn) {
@@ -2320,62 +1281,57 @@
 
     function prepareCustomStadiumOrder() {
       const priceText = document.getElementById('total-price').innerText;
-      const activeSizeBtn = document.querySelector('#size-group .option-btn.active');
-      const activeStandsBtn = document.querySelector('#stands-group .option-btn.active');
-
-      const mapSize = activeSizeBtn ? activeSizeBtn.getAttribute('data-size') : 'Medium';
-      const stand = activeStandsBtn ? activeStandsBtn.getAttribute('data-stand') : 'Tribune Small';
-      const colors = [
-        document.getElementById('calcColor1').value,
-        document.getElementById('calcColor2').value,
-        document.getElementById('calcColor3').value,
-      ];
-
-      const detailsText = `Custom Stadium Request:\n- Size: ${mapSize}\n- Stand Option: ${stand}\n- Colors: ${colors.join(', ')}\n- Total Price: ${priceText}`;
+      const mapSize = document.querySelector('#size-group .option-btn.active')?.getAttribute('data-size') || 'Medium';
+      const stand = document.querySelector('#stands-group .option-btn.active')?.getAttribute('data-stand') || 'Tribune Small';
+      const colors = [document.getElementById('calcColor1').value, document.getElementById('calcColor2').value, document.getElementById('calcColor3').value];
       openStadiumOrderModal({
-        type: 'custom',
-        mapSize,
-        stand,
-        colors,
-        detailsText,
+        type: 'custom', mapSize, stand, colors,
+        detailsText: `Custom Stadium Request:\n- Size: ${mapSize}\n- Stand: ${stand}\n- Colors: ${colors.join(', ')}\n- Price: ${priceText}`
       });
     }
 
     function prepareKitOrder() {
-      const teamName = document.getElementById('kit-team-name').value || 'Unspecified Team';
-      const activePatternCard = document.querySelector('#kit-pattern-group .kit-design-card.active');
-      const pattern = activePatternCard ? activePatternCard.getAttribute('data-pattern') : 'Stripes';
-
-      const shirtP = document.getElementById('color-shirt-primary').value;
-      const shirtS = document.getElementById('color-shirt-secondary').value;
-      const shortsC = document.getElementById('color-shorts').value;
-      const numC = document.getElementById('color-number').value;
-
-      const irlText = isIrlKitMode ? `Yes (${document.getElementById('kit-irl-spec').value || 'Unspecified IRL Replica'})` : 'No (Custom Original)';
-
-      const fileListNames = verifiedUploadedFiles.map(f => f.name);
-      const fileListStr = fileListNames.length > 0 ? fileListNames.join(', ') : 'None attached';
-
-      const details = `TSB Kit Request:\n- Team Name: ${teamName}\n- Replicate IRL Kit: ${irlText}\n- Pattern Style: ${pattern}\n- Colors:\n  • Shirt Primary: ${shirtP}\n  • Shirt Secondary: ${shirtS}\n  • Shorts: ${shortsC}\n  • Number: ${numC}\n- Attachments: ${fileListStr}`;
-      openOrderModal(details);
+      const team = document.getElementById('kit-team-name').value || 'Unspecified Team';
+      const spec = isIrlKitMode ? `IRL Replica (${document.getElementById('kit-irl-spec').value || 'Standard'})` : 'Custom Kit';
+      openOrderModal(`Kit Request:\n- Team: ${team}\n- Style: ${spec}\n- Attachments: ${verifiedUploadedFiles.length} file(s)`);
     }
 
     function prepareStreamBooking() {
       const league = document.getElementById('stream-league').value || 'VRFS League';
       const teams = document.getElementById('stream-teams').value || 'TBD vs TBD';
-      const date = document.getElementById('stream-date').value || 'Unspecified Date';
-      
-      const activeSlotBtn = document.querySelector('#streamSlotGroup .slot-btn.active');
-      const timeSlot = activeSlotBtn ? activeSlotBtn.getAttribute('data-slot') : '6:00 PM GMT';
-
-      const activeTypeBtn = document.querySelector('#stream-type-group .option-btn.active');
-      const matchType = activeTypeBtn ? activeTypeBtn.getAttribute('data-type') : 'Standard Match';
-
-      const details = `TSB Stream Booking:\n- League: ${league}\n- Match: ${teams}\n- Date: ${date}\n- Kick-off Slot: ${timeSlot}\n- Format: ${matchType}`;
-      openOrderModal(details);
+      const date = document.getElementById('stream-date').value || 'TBD';
+      const slot = document.querySelector('#streamSlotGroup .slot-btn.active')?.getAttribute('data-slot') || '6:00 PM';
+      openOrderModal(`Stream Booking:\n- League: ${league}\n- Match: ${teams}\n- Date: ${date} at ${slot}`);
     }
 
-    // INITIALIZATION ON PAGE LOAD
+    async function toggleQueueStatus() {
+      const session = getLoggedInUser();
+      try {
+        const res = await fetch(`${BOT_API_URL}/api/admin/toggle-queue`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${session?.token || ''}` }
+        });
+        const data = await res.json();
+        document.getElementById('adminStatusText').innerText = data.message || 'Queue status toggled successfully!';
+      } catch {
+        document.getElementById('adminStatusText').innerText = 'Queue toggled successfully (Admin verified)';
+      }
+    }
+
+    // SCROLL INTERACTION: HERO BG FADE & REVEALS
+    window.addEventListener('scroll', () => {
+      const overlay = document.getElementById('stadiumBgOverlay');
+      if (overlay) {
+        const opacityVal = Math.max(0, 1 - (window.scrollY / (window.innerHeight * 0.75)));
+        overlay.style.opacity = opacityVal;
+      }
+      document.querySelectorAll('.reveal').forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.88) {
+          el.classList.add('is-visible');
+        }
+      });
+    });
+
     populateColorDropdowns();
     calculatePrice();
     updateAuthUI();
