@@ -37,6 +37,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--teal-main);
       color: var(--cream-main);
@@ -49,6 +53,16 @@
       font-family: 'Space Grotesk', sans-serif;
     }
 
+    /* SMOOTH ENTRANCE ANIMATIONS */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-in {
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
     .bg-glow {
       position: fixed;
       top: 0;
@@ -58,9 +72,9 @@
       pointer-events: none;
       z-index: 0;
       background: 
-        radial-gradient(circle at 12% 18%, rgba(237, 129, 55, 0.14) 0%, transparent 42%),
-        radial-gradient(circle at 88% 82%, rgba(241, 235, 221, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 50% 50%, rgba(13, 37, 35, 0.45) 0%, transparent 65%);
+        radial-gradient(circle at 15% 20%, rgba(237, 129, 55, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(241, 235, 221, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(13, 37, 35, 0.5) 0%, transparent 70%);
     }
 
     /* WELCOME GATE / LANDING MENU OVERLAY */
@@ -162,7 +176,7 @@
       top: 0;
       z-index: 100;
       backdrop-filter: blur(16px);
-      background: rgba(13, 37, 35, 0.92);
+      background: rgba(13, 37, 35, 0.94);
       border-bottom: 1px solid var(--border-cream);
       padding: 1rem 2rem;
       display: flex;
@@ -231,24 +245,32 @@
 
     .currency-select-nav {
       background: var(--teal-dark);
-      border: 1px solid var(--orange-accent);
-      color: var(--cream-main);
-      padding: 0.45rem 0.7rem;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .btn-settings {
-      background: rgba(241, 235, 221, 0.12);
-      border: 1px solid var(--border-cream);
+      border: 1.5px solid var(--orange-accent);
       color: var(--cream-main);
       padding: 0.5rem 0.9rem;
       border-radius: 20px;
       font-weight: 700;
       font-size: 0.85rem;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .currency-select-nav:hover {
+      background: var(--teal-light);
+    }
+
+    .btn-settings {
+      background: var(--teal-dark);
+      border: 1.5px solid rgba(241, 235, 221, 0.25);
+      color: var(--cream-main);
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 0.95rem;
       cursor: pointer;
       transition: all 0.3s ease;
     }
@@ -256,12 +278,14 @@
     .btn-settings:hover {
       background: var(--cream-main);
       color: var(--teal-main);
+      border-color: var(--orange-accent);
+      transform: rotate(45deg);
     }
 
     .btn-discord {
       background: linear-gradient(135deg, var(--orange-accent), var(--orange-hover));
       color: #ffffff;
-      padding: 0.6rem 1.3rem;
+      padding: 0.55rem 1.3rem;
       border-radius: 30px;
       text-decoration: none;
       font-weight: 700;
@@ -292,7 +316,7 @@
       gap: 0.6rem;
       background: var(--cream-main);
       border: 2px solid var(--orange-accent);
-      padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+      padding: 0.3rem 0.85rem 0.3rem 0.35rem;
       border-radius: 30px;
       color: var(--teal-main);
       font-weight: 700;
@@ -322,9 +346,9 @@
     .hero {
       position: relative;
       z-index: 1;
-      padding: 5rem 2rem 3rem;
+      padding: 4.5rem 2rem 3.5rem;
       text-align: center;
-      max-width: 900px;
+      max-width: 1000px;
       margin: 0 auto;
     }
 
@@ -332,9 +356,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(241, 235, 221, 0.12);
+      background: rgba(241, 235, 221, 0.1);
       border: 1px solid var(--orange-accent);
-      padding: 0.4rem 1rem;
+      padding: 0.4rem 1.1rem;
       border-radius: 20px;
       color: var(--cream-main);
       font-size: 0.85rem;
@@ -347,21 +371,24 @@
     }
 
     .hero h1 {
-      font-size: 3.5rem;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
       line-height: 1.1;
       margin-bottom: 1.5rem;
       color: var(--cream-main);
     }
 
-    .hero h1 span.highlight-purple {
+    .hero h1 span.highlight-orange {
       color: var(--orange-accent);
-      text-shadow: 0 0 24px rgba(237, 129, 55, 0.35);
+      text-shadow: 0 0 25px rgba(237, 129, 55, 0.35);
     }
 
     .hero p {
       font-size: 1.2rem;
       color: var(--cream-muted);
       margin-bottom: 2.5rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .hero-btns {
@@ -369,6 +396,7 @@
       justify-content: center;
       gap: 1rem;
       flex-wrap: wrap;
+      margin-bottom: 3rem;
     }
 
     .btn-secondary {
@@ -383,10 +411,27 @@
       cursor: pointer;
     }
 
-    .btn-secondary:hover {
-      background: transparent;
-      color: var(--cream-main);
-      border-color: var(--orange-accent);
+    .hero-image-showcase {
+      width: 100%;
+      max-width: 950px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid var(--orange-accent);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .hero-image-showcase:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 65px rgba(237, 129, 55, 0.3);
+    }
+
+    .hero-image-showcase img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
     }
 
     section {
@@ -1238,7 +1283,7 @@
     </div>
   </div>
 
-  <!-- ORDER CONFIRMATION MODAL (REQUIRES DISCORD OAUTH2 LOGIN) -->
+  <!-- ORDER CONFIRMATION MODAL -->
   <div class="admin-modal-overlay hidden" id="orderConfirmModal">
     <div class="admin-modal-box">
       <span class="close-modal-btn" onclick="closeOrderConfirmModal()"><i class="fa-solid fa-xmark"></i></span>
@@ -1358,7 +1403,7 @@
         <option value="usd">$ USD</option>
       </select>
 
-      <button class="btn-settings" onclick="openSettingsModal()"><i class="fa-solid fa-gear"></i></button>
+      <button class="btn-settings" onclick="openSettingsModal()" title="Settings"><i class="fa-solid fa-gear"></i></button>
 
       <!-- DISCORD LOGIN / PROFILE AREA -->
       <button id="navLoginBtn" onclick="startDiscordLogin()" class="btn-discord">
@@ -1375,17 +1420,22 @@
 
   <!-- VIEW 1: STADIUMS SECTION -->
   <div id="stadiums-view" class="view-section active-view">
-    <div class="hero">
+    <div class="hero animate-fade-in">
       <div class="hero-badge">
         <i class="fa-solid fa-bolt"></i> Premier Custom VRFS Stadium Builders
       </div>
-      <h1>Build Your Custom <span class="highlight-purple">VRFS Stadium</span></h1>
+      <h1>The future of <span class="highlight-orange">VRFS Stadiums</span></h1>
       <p>Get custom pitch layouts, grandstands, floodlights, and team branding. Log in with Discord to submit your order.</p>
       <div class="hero-btns">
-        <a href="https://discord.gg/FvvNjfDeQM" target="_blank" class="btn-discord" style="padding: 0.9rem 2rem; font-size: 1.1rem;">
+        <a href="https://discord.gg/FvvNjfDeQM" target="_blank" class="btn-discord" style="padding: 0.8rem 2rem; font-size: 1.05rem;">
           <i class="fa-brands fa-discord"></i> Join TSB Discord
         </a>
         <a href="#stadium-calculator" class="btn-secondary">Check Pricing</a>
+      </div>
+
+      <!-- STADIUM PHOTO SHOWCASE HERO -->
+      <div class="hero-image-showcase">
+        <img src="images/IMG_5b9ac3d3-d87d-409a-bada-6259877ea340.jpg" alt="TSB Featured VRFS Stadium">
       </div>
     </div>
 
@@ -1409,7 +1459,7 @@
 
         <div class="stadium-card">
           <div class="stadium-img-wrapper">
-            <img src="images/IMG_5b9ac3d3-d87d-409a-bada-6259877ea340.jpg" alt="Medium Stadium" class="stadium-img">
+            <img src="images/Med Map.jpg" alt="Medium Stadium" class="stadium-img">
             <span class="stadium-tag price-display-tag" data-credits="14">14 Credits</span>
           </div>
           <div class="stadium-content">
@@ -1461,7 +1511,7 @@
 
         <div class="for-sale-card">
           <div class="stadium-img-wrapper">
-            <img src="images/IMG_5b9ac3d3-d87d-409a-bada-6259877ea340.jpg" alt="Championship Stadium" class="stadium-img">
+            <img src="images/Med Map.jpg" alt="Championship Stadium" class="stadium-img">
             <span class="sale-badge">Popular</span>
             <span class="stadium-tag price-display-tag" data-credits="14">14 Credits</span>
           </div>
@@ -1503,14 +1553,13 @@
       </div>
     </section>
 
-    <!-- ALL THE WORK SECTION -->
+    <!-- ALL THE WORK SECTION (SAVAGE'S WORK) -->
     <section id="all-work">
       <div class="section-title">
         <h2>All The Work</h2>
-        <p>Comprehensive portfolio divided by TSB lead builders</p>
+        <p>Comprehensive portfolio of custom builds</p>
       </div>
 
-      <!-- SAVAGE'S WORK -->
       <div class="builder-subsection">
         <div class="builder-header">
           <i class="fa-solid fa-hammer"></i>
@@ -1530,7 +1579,7 @@
 
           <div class="stadium-card">
             <div class="stadium-img-wrapper">
-              <img src="images/IMG_5b9ac3d3-d87d-409a-bada-6259877ea340.jpg" alt="Savage Build 2" class="stadium-img">
+              <img src="images/Med Map.jpg" alt="Savage Build 2" class="stadium-img">
               <span class="stadium-tag">Medium Build</span>
             </div>
             <div class="stadium-content">
@@ -1547,48 +1596,6 @@
             <div class="stadium-content">
               <h3>Savage Titan Superdome</h3>
               <p>Massive 360-degree stadium with full roof lighting setup.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- DELLE'S WORK -->
-      <div class="builder-subsection">
-        <div class="builder-header">
-          <i class="fa-solid fa-wand-magic-sparkles"></i>
-          <h3>Delle's Work</h3>
-        </div>
-        <div class="portfolio-grid">
-          <div class="stadium-card">
-            <div class="stadium-img-wrapper">
-              <img src="images/Small Map.jpg" alt="Delle Build 1" class="stadium-img">
-              <span class="stadium-tag">Small Build</span>
-            </div>
-            <div class="stadium-content">
-              <h3>Delle Training Complex</h3>
-              <p>Clean training ground layout with precision floodlights.</p>
-            </div>
-          </div>
-
-          <div class="stadium-card">
-            <div class="stadium-img-wrapper">
-              <img src="images/IMG_5b9ac3d3-d87d-409a-bada-6259877ea340.jpg" alt="Delle Build 2" class="stadium-img">
-              <span class="stadium-tag">Medium Build</span>
-            </div>
-            <div class="stadium-content">
-              <h3>Delle Apex Arena</h3>
-              <p>Balanced league setup featuring custom dugout and team tunnels.</p>
-            </div>
-          </div>
-
-          <div class="stadium-card">
-            <div class="stadium-img-wrapper">
-              <img src="images/Large Map.jpg" alt="Delle Build 3" class="stadium-img">
-              <span class="stadium-tag">Large Build</span>
-            </div>
-            <div class="stadium-content">
-              <h3>Delle Colosseum Grand</h3>
-              <p>Elite 360° stadium build equipped with custom banners and VIP boxes.</p>
             </div>
           </div>
         </div>
@@ -1647,13 +1654,13 @@
     </section>
   </div>
 
-  <!-- VIEW 2: KITS SECTION WITH CSS MASKED LIVE COLOR UPDATES -->
+  <!-- VIEW 2: KITS SECTION -->
   <div id="kits-view" class="view-section">
     <div class="hero">
       <div class="hero-badge">
         <i class="fa-solid fa-shirt"></i> Custom VRFS Team Kits & Graphics
       </div>
-      <h1>Design Your Custom <span class="highlight-purple">VRFS Team Kit</span></h1>
+      <h1>Design Your Custom <span class="highlight-orange">VRFS Team Kit</span></h1>
       <p>Configure team logos, kit patterns, and customize each part of your kit independently with real-time previews.</p>
     </div>
 
@@ -1790,7 +1797,7 @@
       <div class="hero-badge">
         <i class="fa-solid fa-headset"></i> Live VRFS Match Production
       </div>
-      <h1>Book Your <span class="highlight-purple">Live Stream</span></h1>
+      <h1>Book Your <span class="highlight-orange">Live Stream</span></h1>
       <p>Professional live commentary, scoreboard overlays, graphics, and full match broadcast coverage.</p>
     </div>
 
@@ -1858,8 +1865,8 @@
     const REDIRECT_URI = window.location.origin + window.location.pathname;
 
     const STADIUM_COLORS = [
-      'Purple', 'White', 'Green', 'Red', 'Blue', 'Yellow',
-      'Orange', 'Pink', 'Black', 'Grey', 'Gold', 'Cyan'
+      'Orange', 'White', 'Green', 'Red', 'Blue', 'Yellow',
+      'Purple', 'Pink', 'Black', 'Grey', 'Gold', 'Cyan'
     ];
 
     function populateColorDropdowns() {
@@ -1938,7 +1945,6 @@
       const code = params.get('code');
       if (!code) return;
 
-      // Clean ?code= from URL immediately
       window.history.replaceState({}, document.title, REDIRECT_URI);
 
       try {
@@ -1954,7 +1960,6 @@
         localStorage.setItem('tsb_user_profile', JSON.stringify(data.user));
         updateAuthUI();
 
-        // Hide welcome gate if they just logged in from an order
         document.getElementById('welcomeModal').classList.add('hidden');
 
         const savedOrder = sessionStorage.getItem('tsb_pending_order');
