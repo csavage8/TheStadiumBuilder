@@ -3,8 +3,9 @@ const fetch = require('node-fetch');
 
 // Authorized Admin Discord User IDs
 const ALLOWED_ADMIN_IDS = [
-  '1464674337931006046', // Your ID
-  '1239601788521549824', // Your friend's ID
+  '1464674337931006046', 
+  '1239601788521549824', 
+  '1506705169373593703', 
 ];
 
 // Optional: Required Staff Role ID in your Discord Server (leave empty if using ID-only check)
