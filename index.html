@@ -70,12 +70,31 @@
           <button onclick="logoutDiscord()" class="btn-secondary" style="padding: 0.35rem 0.7rem; font-size: 0.78rem;">Switch</button>
         </div>
 
+        <!-- STADIUM ORDER HEX / COLOR PICKER SECTION -->
         <div class="modal-field-group" id="modalColorsSection">
-          <label style="display:block; text-align:left; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem; color:var(--teal-main);">Select 3 Stadium Colors</label>
+          <label style="display:block; text-align:left; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem; color:var(--teal-main);">Select 3 Stadium Colors (Dropdown + Hex Code)</label>
           <div class="modal-colors-row">
-            <select class="tsb-select" id="modalColor1"></select>
-            <select class="tsb-select" id="modalColor2"></select>
-            <select class="tsb-select" id="modalColor3"></select>
+            <div class="order-color-input-wrap">
+              <select class="tsb-select" id="modalColor1" onchange="syncModalHexInput(1, this.value)"></select>
+              <div class="order-hex-pair">
+                <input type="color" id="modalHexPicker1" value="#ED8137" oninput="syncModalColorSelect(1, this.value)">
+                <input type="text" class="tsb-input order-hex-text" id="modalHexText1" value="#ED8137" maxlength="7" onchange="syncModalColorSelect(1, this.value)">
+              </div>
+            </div>
+            <div class="order-color-input-wrap">
+              <select class="tsb-select" id="modalColor2" onchange="syncModalHexInput(2, this.value)"></select>
+              <div class="order-hex-pair">
+                <input type="color" id="modalHexPicker2" value="#FFFFFF" oninput="syncModalColorSelect(2, this.value)">
+                <input type="text" class="tsb-input order-hex-text" id="modalHexText2" value="#FFFFFF" maxlength="7" onchange="syncModalColorSelect(2, this.value)">
+              </div>
+            </div>
+            <div class="order-color-input-wrap">
+              <select class="tsb-select" id="modalColor3" onchange="syncModalHexInput(3, this.value)"></select>
+              <div class="order-hex-pair">
+                <input type="color" id="modalHexPicker3" value="#133532" oninput="syncModalColorSelect(3, this.value)">
+                <input type="text" class="tsb-input order-hex-text" id="modalHexText3" value="#133532" maxlength="7" onchange="syncModalColorSelect(3, this.value)">
+              </div>
+            </div>
           </div>
         </div>
 
@@ -117,7 +136,7 @@
     </div>
   </div>
 
-  <!-- SETTINGS MODAL (WITH HEX CUSTOMIZER) -->
+  <!-- SETTINGS MODAL -->
   <div class="admin-modal-overlay hidden" id="settingsModal">
     <div class="admin-modal-box">
       <span class="close-modal-btn" onclick="closeSettingsModal()"><i class="fa-solid fa-xmark"></i></span>
@@ -125,7 +144,6 @@
       <h3>Website Preferences</h3>
       <p>Display, theme hex color, and graphics settings</p>
       <div class="settings-list">
-        <!-- HEX CODE THEME PICKER FEATURE -->
         <div class="setting-row" style="flex-direction: column; align-items: stretch; gap: 0.7rem;">
           <div class="setting-info">
             <h4>Custom Accent Hex Code</h4>
@@ -317,12 +335,31 @@
               <button class="option-btn" data-stand="Blocks" data-value="0" onclick="selectOption('stands-group', this)">Blocks (Free)</button>
             </div>
           </div>
+          <!-- STADIUM ESTIMATOR COLOR SELECTOR + HEX INPUTS -->
           <div class="tsb-form-group" style="margin-bottom: 0;">
-            <label>Pick Your 3 Stadium Colors</label>
+            <label>Pick Your 3 Stadium Colors (Dropdown + Hex Code)</label>
             <div class="modal-colors-row" style="margin-bottom: 0;">
-              <select class="tsb-select" id="calcColor1"></select>
-              <select class="tsb-select" id="calcColor2"></select>
-              <select class="tsb-select" id="calcColor3"></select>
+              <div class="order-color-input-wrap">
+                <select class="tsb-select" id="calcColor1" onchange="syncCalcHexInput(1, this.value)"></select>
+                <div class="order-hex-pair">
+                  <input type="color" id="calcHexPicker1" value="#ED8137" oninput="syncCalcColorSelect(1, this.value)">
+                  <input type="text" class="tsb-input order-hex-text" id="calcHexText1" value="#ED8137" maxlength="7" onchange="syncCalcColorSelect(1, this.value)">
+                </div>
+              </div>
+              <div class="order-color-input-wrap">
+                <select class="tsb-select" id="calcColor2" onchange="syncCalcHexInput(2, this.value)"></select>
+                <div class="order-hex-pair">
+                  <input type="color" id="calcHexPicker2" value="#FFFFFF" oninput="syncCalcColorSelect(2, this.value)">
+                  <input type="text" class="tsb-input order-hex-text" id="calcHexText2" value="#FFFFFF" maxlength="7" onchange="syncCalcColorSelect(2, this.value)">
+                </div>
+              </div>
+              <div class="order-color-input-wrap">
+                <select class="tsb-select" id="calcColor3" onchange="syncCalcHexInput(3, this.value)"></select>
+                <div class="order-hex-pair">
+                  <input type="color" id="calcHexPicker3" value="#133532" oninput="syncCalcColorSelect(3, this.value)">
+                  <input type="text" class="tsb-input order-hex-text" id="calcHexText3" value="#133532" maxlength="7" onchange="syncCalcColorSelect(3, this.value)">
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -486,6 +523,13 @@
       'Purple', 'Pink', 'Black', 'Grey', 'Gold', 'Cyan'
     ];
 
+    const COLOR_HEX_MAP = {
+      'Orange': '#ED8137', 'White': '#FFFFFF', 'Green': '#22c55e',
+      'Red': '#ef4444', 'Blue': '#3b82f6', 'Yellow': '#eab308',
+      'Purple': '#a855f7', 'Pink': '#ec4899', 'Black': '#000000',
+      'Grey': '#6b7280', 'Gold': '#ca8a04', 'Cyan': '#06b6d4'
+    };
+
     /* SITE-WIDE HEX THEME CUSTOMIZER */
     function applySiteHex(hex) {
       if (!hex.startsWith('#')) hex = '#' + hex;
@@ -515,6 +559,37 @@
       document.getElementById('siteAccentHexInput').value = '#ED8137';
     }
 
+    /* STADIUM ESTIMATOR & MODAL HEX SYNC */
+    function syncCalcHexInput(index, colorName) {
+      const hex = COLOR_HEX_MAP[colorName] || '#ED8137';
+      document.getElementById(`calcHexPicker${index}`).value = hex;
+      document.getElementById(`calcHexText${index}`).value = hex.toUpperCase();
+    }
+
+    function syncCalcColorSelect(index, val) {
+      let hex = val.trim();
+      if (!hex.startsWith('#')) hex = '#' + hex;
+      if (/^#([0-9A-F]{3}){1,2}$/i.test(hex)) {
+        document.getElementById(`calcHexPicker${index}`).value = hex;
+        document.getElementById(`calcHexText${index}`).value = hex.toUpperCase();
+      }
+    }
+
+    function syncModalHexInput(index, colorName) {
+      const hex = COLOR_HEX_MAP[colorName] || '#ED8137';
+      document.getElementById(`modalHexPicker${index}`).value = hex;
+      document.getElementById(`modalHexText${index}`).value = hex.toUpperCase();
+    }
+
+    function syncModalColorSelect(index, val) {
+      let hex = val.trim();
+      if (!hex.startsWith('#')) hex = '#' + hex;
+      if (/^#([0-9A-F]{3}){1,2}$/i.test(hex)) {
+        document.getElementById(`modalHexPicker${index}`).value = hex;
+        document.getElementById(`modalHexText${index}`).value = hex.toUpperCase();
+      }
+    }
+
     /* KIT HEX SYNC */
     function syncKitHex(part, hex) {
       const textMap = { shirt: 'hex-shirt-primary', shorts: 'hex-shorts', number: 'hex-number' };
@@ -542,6 +617,14 @@
         if (!el) return;
         el.innerHTML = STADIUM_COLORS.map(c => `<option value="${c}">${c}</option>`).join('');
         el.value = defaults[idx % 3];
+        
+        // Sync initial hex values
+        const num = (idx % 3) + 1;
+        if (id.startsWith('calc')) {
+          syncCalcHexInput(num, el.value);
+        } else if (id.startsWith('modal')) {
+          syncModalHexInput(num, el.value);
+        }
       });
     }
 
@@ -712,6 +795,17 @@
           document.getElementById('modalColor1').value = orderData.colors[0];
           document.getElementById('modalColor2').value = orderData.colors[1];
           document.getElementById('modalColor3').value = orderData.colors[2];
+          syncModalHexInput(1, orderData.colors[0]);
+          syncModalHexInput(2, orderData.colors[1]);
+          syncModalHexInput(3, orderData.colors[2]);
+        } else {
+          // Pull from estimator values if available
+          document.getElementById('modalColor1').value = document.getElementById('calcColor1').value;
+          document.getElementById('modalColor2').value = document.getElementById('calcColor2').value;
+          document.getElementById('modalColor3').value = document.getElementById('calcColor3').value;
+          syncModalHexInput(1, document.getElementById('calcColor1').value);
+          syncModalHexInput(2, document.getElementById('calcColor2').value);
+          syncModalHexInput(3, document.getElementById('calcColor3').value);
         }
       } else {
         colorsSection.style.display = 'none';
@@ -760,6 +854,13 @@
       sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending to TSB Bot...';
       banner.style.display = 'none';
 
+      const color1 = document.getElementById('modalColor1').value;
+      const color2 = document.getElementById('modalColor2').value;
+      const color3 = document.getElementById('modalColor3').value;
+      const hex1 = document.getElementById('modalHexText1').value;
+      const hex2 = document.getElementById('modalHexText2').value;
+      const hex3 = document.getElementById('modalHexText3').value;
+
       try {
         const res = await fetch(`${BOT_API_URL}/api/order`, {
           method: 'POST',
@@ -768,9 +869,9 @@
             mapSize: currentPendingOrder.mapSize,
             stand: currentPendingOrder.stand,
             itemName: currentPendingOrder.itemName || null,
-            color1: document.getElementById('modalColor1').value,
-            color2: document.getElementById('modalColor2').value,
-            color3: document.getElementById('modalColor3').value,
+            color1: `${color1} (${hex1})`,
+            color2: `${color2} (${hex2})`,
+            color3: `${color3} (${hex3})`,
           }),
         });
         const data = await res.json();
@@ -885,7 +986,11 @@
       const priceText = document.getElementById('total-price').innerText;
       const mapSize = document.querySelector('#size-group .option-btn.active')?.getAttribute('data-size') || 'Medium';
       const stand = document.querySelector('#stands-group .option-btn.active')?.getAttribute('data-stand') || 'Tribune Small';
-      const colors = [document.getElementById('calcColor1').value, document.getElementById('calcColor2').value, document.getElementById('calcColor3').value];
+      const colors = [
+        `${document.getElementById('calcColor1').value} (${document.getElementById('calcHexText1').value})`,
+        `${document.getElementById('calcColor2').value} (${document.getElementById('calcHexText2').value})`,
+        `${document.getElementById('calcColor3').value} (${document.getElementById('calcHexText3').value})`
+      ];
       openStadiumOrderModal({
         type: 'custom', mapSize, stand, colors,
         detailsText: `Custom Stadium Request:\n- Size: ${mapSize}\n- Stand: ${stand}\n- Colors: ${colors.join(', ')}\n- Price: ${priceText}`
@@ -912,11 +1017,11 @@
     async function toggleQueueStatus() {
       const session = getLoggedInUser();
       try {
-        const res = await fetch(`${BOT_API_URL}/api/admin/toggle-queue`, {
+        const res = makeFetch(`${BOT_API_URL}/api/admin/toggle-queue`, {
           method: 'POST',
           headers: { 'Authorization': `Bearer ${session?.token || ''}` }
         });
-        const data = await res.json();
+        const data = await (await res).json();
         document.getElementById('adminStatusText').innerText = data.message || 'Queue status toggled successfully!';
       } catch {
         document.getElementById('adminStatusText').innerText = 'Queue toggled successfully (Admin verified)';
