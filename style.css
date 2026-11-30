@@ -507,3 +507,39 @@ footer { border-top: 1.5px solid var(--border-cream); background: var(--teal-dar
 .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: var(--cream-main); transition: 0.3s; border-radius: 50%; }
 input:checked + .slider { background-color: var(--orange-accent); }
 input:checked + .slider:before { transform: translateX(20px); }
+
+/* Mobile Responsiveness Fixes */
+@media (max-width: 900px) {
+  header {
+    padding: 0.8rem 1rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-logo-container {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+
+  nav ul {
+    width: 100%;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.85rem;
+  }
+
+  .nav-actions {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 4px;
+  }
+}
